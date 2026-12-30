@@ -234,3 +234,46 @@ and registration, no increase in wrong rows and no lost protected hard checks.
 This single URL-mode pair cannot establish transfer or a causal efficiency
 gain. See the [measured results](iteration-03-results.md) and
 [preregistration](iteration-03.md).
+
+## 2026-12-30 · Iteration 04
+
+**Runtime observation.** The pinned WSL kit built the frozen serving entry.
+Windows Qwen4 answered direct ordinary and streamed tool requests. The Docker
+smoke test then encountered the local model server's system RAM guard. A
+temporary single-slot profile with a 5 GiB resident expert budget and a
+131,072-token window restored replies. The smoke and MCP checks passed.
+The artifact stage warned that no export existed yet. The kit identified
+the local model as development only. These checks produce no task score.
+
+**Development decision.** Keep the memory guard enabled and run one trial at
+a time. Treat the first smoke timing as contaminated by infrastructure retries.
+Leave both production settings and ranking weights unchanged while testing the
+register option separately. See the [protocol](iteration-04.md).
+
+**Replay observation.** The new reader opened the actual workbook member in
+both archived development ZIPs. The first register contained 145 data rows
+and the second 150. A source-derived document and clause lookup found the
+previously observed owner requirement in base only. Both registers lacked a
+separate revision column. This replay did not rerun either official grader.
+
+**Development decision.** Distinguish locating a clause from matching its
+fields. A partial mapping can now detect absence. It cannot prove complete
+coverage. Test source selection and physical adequacy independently. No
+observed gain in official score is attributed to the candidate at this point.
+
+**Visibility observation.** On a generated workbook with 15 partial rows and
+one late omission, the original first page contained only partial matches.
+The revised first page identifies the omission and all 16 issues are
+retrievable. Replacing the missing row with a partial row resolved its absence
+but left its value unverified. Removing it again registered one regression.
+A second control found that an independent formula in another row prevented
+reading a valid literal. Exact address selection recovered it. Cached
+formulas and possible spill ranges still fail the literal check.
+
+**Development decision.** Retain both fixes behind the opt-in flag for testing.
+The private candidate snapshot `d3393835ceb477c3513d5a16db76b4f1e3985421`
+passed 60 test methods, the six controls and the four prior replay digests
+(23 recovery cases, six reserved, five ranking development, four ranking
+reserved). The kit validated local off/on snapshots differing only in
+`submission.yaml` and a separate sponsored-model preview. None of these
+three previews generated a task score.

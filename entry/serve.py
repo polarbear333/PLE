@@ -804,7 +804,8 @@ class Agent:
 
   def __init__(self, session: taskbridge.Session):
     self.session = session
-    self.policy = Policy(os.environ.get("PLE_POLICY", "adaptive"))
+    self.policy = Policy(os.environ.get("PLE_POLICY", "adaptive"),
+                         register=os.environ.get("PLE_REGISTER") == "1")
     self.tools = list(TOOLS) + self.policy.tools(tool)
     self.mcp: dict[str, tuple[MCPServer, dict[str, Any]]] = {}
     self.messages: list[dict[str, Any]] = []
@@ -894,6 +895,7 @@ class Agent:
         if visible(reply.text) or nudges >= 2:
           review = self.policy.review()
           if review and text and (left is None or left > self.finish_margin + 45):
+            self.policy.counts["review_prompts"] += 1
             self.messages.append({"role": "user", "content": review})
             continue
           return text or self.session.final_message
@@ -1807,7 +1809,12 @@ async def solve(session: taskbridge.Session) -> str:
   """
   
   try:
-    return await Agent(session).run()
+    agent = Agent(session)
+    try:
+      return await agent.run()
+    finally:
+      if os.environ.get("PLE_METRICS") == "1":
+        print("PLE_COUNTS", json.dumps(agent.policy.metrics()), file=sys.stderr, flush=True)
   except taskbridge.Cancelled:
     raise
   except Exception as exc:

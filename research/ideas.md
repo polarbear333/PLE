@@ -21,3 +21,16 @@ the same initial pass. One preserves the physical quantity, the other crosses a
 boundary. A syntax check alone cannot distinguish them. Reject invalidation if
 an old pass can survive the adverse edit or a fresh equivalent value cannot
 restore a pass. Record the cost of rechecking after unrelated operations.
+
+## 2026-12-30 • A missing clause has no failed comparison
+
+Even perfect checking of every registered row says nothing about a row that
+was never created. Compare these decisions on the same saved artifacts.
+
+| Decision | Distinguishing case | Reason to reject |
+|---|---|---|
+| Compare a pre-export source ledger to the submitted register | One governing clause was never exported | A valid equivalent is rejected or the omission escapes |
+| Check the final ZIP instead of a working path | The loose workbook is newer than the submitted one | The loose edit can turn a failed ZIP into a pass |
+| Require a location for the governing text and record uncertainty | Two revisions agree numerically but apply to different scopes | A guessed revision can silently close the issue |
+| Recompute a physical invariant from delivered inputs | Summary and output agree on a wrong total | The check reads the solver total as its expected value |
+| Spend review time on an adversarial counterexample | Every result passes after a deliberate boundary crossing | An unambiguous violation survives, or a valid control fails |

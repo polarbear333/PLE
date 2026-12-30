@@ -48,6 +48,7 @@ Join [Kaggle](https://www.kaggle.com/competitions/physical-engineerings-last-exa
 | Model argument | Kit model ID | Local requirement |
 |---|---|---|
 | astra | openai/gpt-6.3-astra | OPENAI_API_KEY, separate API access and billing |
+| qwen4 | openai-compatible/qwen4 | Private Basalt endpoint and the [WSL setup](research/local-serving.md) |
 | argon | google-cloud/gemini-4-argon | MODEL_PROXY_URL and MODEL_PROXY_KEY connected to a working route |
 | opus | google-cloud/claude-opus-5-5 | Same proxy settings, with access to this model |
 
@@ -89,4 +90,4 @@ With `--execute`, the final path runs the kit, generates and commits artifacts, 
 
 The serving code derives from Google's [custom-openai sample](https://github.com/google-research/ple/tree/40357c967e22240509792623c54ffd4a61e044d3/sample_submissions/custom-openai). See entry/NOTICE and LICENSE. The baseline is the organizers' [Pi and Claude template](https://github.com/physical-engineerings-last-exam/submission-template/blob/22c26a93a9e4974b16e4351faab0e860ff9fb24f/artifacts/manifest.json). Sources for the development workflow are linked in research/explore-policy.md. The [official agent guide](https://ple-bench.com/competition/agents) explains the build and evaluation lifecycle.
 
-This starter has been checked with offline controls, simulated WebSocket messages, paired analytics tests and the official kit's schema validator. Docker build, model connectivity, live smoke tasks, benchmark scoring and artifact validation still require the local environment. The research loop is driven by Codex through the project instructions. No unattended job or automatic policy promotion is installed.
+For the real local Qwen4 serving loop, see the [private pilot procedure](research/local-serving.md) and [Iteration 04 plan](research/iteration-04.md). The register experiment is opt-in. No score automatically promotes a policy.
