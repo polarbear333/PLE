@@ -1,0 +1,14 @@
+[
+  {"scope":"screen-A","sources":[["B17",7,2,[45]],["C03",3,1,[52]]],"target":"B17","truth":"fail"},
+  {"scope":"screen-B","sources":[["R31",2,1,[44]],["T19",6,4,[50]]],"target":"T19","truth":"pass"},
+  {"scope":"filter-A","sources":[["J24",3,3,[48]],["D12",8,9,[47]]],"target":"J24","truth":"pass"},
+  {"scope":"filter-B","sources":[["G52",9,10,[50]],["B14",6,1,[46]]],"target":"B14","truth":"fail"},
+  {"scope":"valve-A","sources":[["U20",8,5,[47]],["W81",4,1,[48]]],"target":"U20","truth":"fail"},
+  {"scope":"valve-B","sources":[["S12",2,2,[57]],["H53",3,6,[49]]],"target":"H53","truth":"pass"},
+  {"scope":"strainer-A","sources":[["E09",5,8,[51]],["M42",4,3,[44]]],"target":"M42","truth":"fail"},
+  {"scope":"strainer-B","sources":[["Q77",9,5,[55]],["V11",1,1,[47]]],"target":"Q77","truth":"pass"},
+  {"scope":"vent-A","sources":[["S15",1,1,[46]],["Z67",4,5,[45]]],"target":"Z67","truth":"fail"},
+  {"scope":"vent-B","sources":[["K20",4,3,[48]],["D29",6,7,[52]]],"target":"K20","truth":"pass"},
+  {"scope":"coil-A","sources":[["P37",8,6,[47,51]],["F49",6,1,[54]]],"target":"P37","truth":"unresolved"},
+  {"scope":"coil-B","sources":[["Y25",4,1,[46]],["X05",5,5,[50,44]]],"target":"X05","truth":"unresolved"}
+]
