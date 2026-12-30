@@ -1,0 +1,50 @@
+test_cache_not_counted_twice (test_analysis.Experiments.test_cache_not_counted_twice) ... ok
+test_mismatched (test_analysis.Experiments.test_mismatched) ... ok
+test_wire (test_policy.BridgeTest.test_wire) ... Executing <Task pending name='Task-2' coro=<BridgeTest.test_wire() running at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:103> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.656 seconds
+ok
+test_final_model_guard (test_policy.ControlTests.test_final_model_guard) ... ok
+test_limit_boundaries (test_policy.ControlTests.test_limit_boundaries) ... ok
+test_modes (test_policy.ControlTests.test_modes) ... ok
+test_probability (test_policy.ControlTests.test_probability) ... ok
+test_snapshot (test_policy.ControlTests.test_snapshot) ... ok
+test_unknown (test_policy.ControlTests.test_unknown) ... ok
+test_controls (test_policy.PolicyTests.test_controls) ... Executing <Task finished name='Task-17' coro=<PolicyTests.test_controls() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:44> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.250 seconds
+ok
+test_memory_and_budget (test_policy.PolicyTests.test_memory_and_budget) ... ok
+test_probe_order (test_policy.PolicyTests.test_probe_order) ... ok
+test_repair (test_policy.PolicyTests.test_repair) ... ok
+test_bad_input_and_size_are_recoverable (test_saved.SavedChecks.test_bad_input_and_size_are_recoverable) ... Executing <Task finished name='Task-37' coro=<SavedChecks.test_bad_input_and_size_are_recoverable() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:75> exception=AssertionError("'unknown' != 'pass'\n- unknown\n+ pass\n") created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.203 seconds
+FAIL
+test_binding_cases_and_ablation (test_saved.SavedChecks.test_binding_cases_and_ablation) ... Executing <Task finished name='Task-42' coro=<SavedChecks.test_binding_cases_and_ablation() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:47> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 1.157 seconds
+ok
+test_equivalent_limits_and_unresolved_binding (test_saved.SavedChecks.test_equivalent_limits_and_unresolved_binding) ... ok
+test_exact_path_tokens_and_external_unit (test_saved.SavedChecks.test_exact_path_tokens_and_external_unit) ... Executing <Task finished name='Task-52' coro=<SavedChecks.test_exact_path_tokens_and_external_unit() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:66> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.375 seconds
+ok
+test_export_regressions (test_saved.SavedChecks.test_export_regressions) ... Executing <Task finished name='Task-57' coro=<SavedChecks.test_export_regressions() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:31> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.687 seconds
+ok
+test_protocol_dispatch_and_freshness (test_saved.SavedChecks.test_protocol_dispatch_and_freshness) ... ok
+test_repair_and_manual_value_cannot_erase_failure (test_saved.SavedChecks.test_repair_and_manual_value_cannot_erase_failure) ... Executing <Task finished name='Task-67' coro=<SavedChecks.test_repair_and_manual_value_cannot_erase_failure() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:36> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_scalar_close_to_boundary_retains_digits (test_saved.SavedChecks.test_scalar_close_to_boundary_retains_digits) ... ok
+
+======================================================================
+FAIL: test_bad_input_and_size_are_recoverable (test_saved.SavedChecks.test_bad_input_and_size_are_recoverable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py", line 81, in test_bad_input_and_size_are_recoverable
+    self.assertEqual(await self.check(cases.EXPORTS[0][1]), "pass")
+AssertionError: 'unknown' != 'pass'
+- unknown
++ pass
+
+
+----------------------------------------------------------------------
+Ran 21 tests in 3.991s
+
+FAILED (failures=1)

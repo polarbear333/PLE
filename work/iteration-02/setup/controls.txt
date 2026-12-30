@@ -1,0 +1,7 @@
+SYNTHETIC ONLY   | expected | stale value | reread
+boundary           True       True          True
+same quantity      True       True          True
+below              False      True          False
+wrong unit         False      True          False
+missing field      False      True          False
+malformed          False      False         False

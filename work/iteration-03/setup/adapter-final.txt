@@ -1,0 +1,7 @@
+Simulating a solver.
+Local diagnostic folder /tmp/tmpnycg8co3/base
+Simulated grade received. 
+Simulating a solver.
+Local diagnostic folder /tmp/tmpnycg8co3/verify
+Simulated grade received. 
+PASS — simulated baseline and verification, usage, verdicts, rechecks, action cap, timeout, credentials. No real task or model.

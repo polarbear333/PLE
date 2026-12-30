@@ -1,0 +1,12 @@
+0000000000000000000000000000000000000000 12816b13a5c0bd23daa629a816a7c1e652629bda PLE Lab <lab@localhost> 1798586081 -0800	commit (initial): Preserve supplied PLE offline policy, research design and controls
+12816b13a5c0bd23daa629a816a7c1e652629bda 84807831f40b9d088c14cc5f88689d09e3c0d8ad PLE Lab <lab@localhost> 1798586161 -0800	commit: Register fixed comparisons and check decoded review paths portably
+84807831f40b9d088c14cc5f88689d09e3c0d8ad 436324531d6d4b34d1597f56f9c08637056c8a5d PLE Lab <lab@localhost> 1798586294 -0800	commit: Test saved JSON limits and invalidate stale claims on file changes
+436324531d6d4b34d1597f56f9c08637056c8a5d 6679f257ae323d648a2c48013421afcd0ee8ba14 PLE Lab <lab@localhost> 1798586348 -0800	commit: Match supplied governing revision and scope after first-source failures
+6679f257ae323d648a2c48013421afcd0ee8ba14 c7297b805045dba1fb6185f0f667637abdfe41f7 PLE Lab <lab@localhost> 1798586469 -0800	commit: Compress verification prompts and protect field, evidence and edit replays
+c7297b805045dba1fb6185f0f667637abdfe41f7 b6e34e36cbcc4696e9ab03e941c65a828944ab8c PLE Lab <lab@localhost> 1798586523 -0800	commit: Validate mixed requests before retaining a binding and isolate stale-state effects
+b6e34e36cbcc4696e9ab03e941c65a828944ab8c 38d666deffc66f8a76a2b5cb0a478effe601914f PLE Lab <lab@localhost> 1798586605 -0800	commit: Retain the second layout and the counterexample to weight promotion
+38d666deffc66f8a76a2b5cb0a478effe601914f ad1dd9858bbf970e18774b3f7f71e8dcd25f80d6 PLE Lab <lab@localhost> 1798586703 -0800	commit: Record paired outcomes, counterexamples, limits and replay instructions
+ad1dd9858bbf970e18774b3f7f71e8dcd25f80d6 9dec5cd3cdff3e406a2a9b041d5a595ae0e5c99b PLE Lab <lab@localhost> 1798586720 -0800	commit: Document exact replay of the four final offline comparisons
+9dec5cd3cdff3e406a2a9b041d5a595ae0e5c99b 8c238a26b2ca1cd08282edda09cab36170f641ef PLE Lab <lab@localhost> 1798588906 -0800	merge 8c238a26b2ca1cd08282edda09cab36170f641ef: Fast-forward
+8c238a26b2ca1cd08282edda09cab36170f641ef 9479cdf8dbd1db76058063e6b0126acd165e6ae0 PLE Lab <lab@localhost> 1798592348 -0800	merge 9479cdf8dbd1db76058063e6b0126acd165e6ae0: Fast-forward
+9479cdf8dbd1db76058063e6b0126acd165e6ae0 cf5d2de4c4ba1a1fc7900f94787e0fbc0b6de6d4 PLE Lab <lab@localhost> 1798600053 -0800	merge cf5d2de4c4ba1a1fc7900f94787e0fbc0b6de6d4: Fast-forward

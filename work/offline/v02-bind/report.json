@@ -1,0 +1,225 @@
+{
+  "synthetic_only": true,
+  "label": "v02-bind",
+  "phase": "binding",
+  "utc": "2026-12-29T23:19:13.636927+00:00",
+  "python": "3.12.10",
+  "revision": "6679f257ae323d648a2c48013421afcd0ee8ba14",
+  "files": {
+    "entry/harness.py": "68807ee0e75b36c00611589ad499b342ceda34476d37deec70c915c716b1fd68",
+    "entry/serve.py": "2b5f4701bb2875ce25d598dfa8a68a8d6dd583ab417135b947ecabea9191d890",
+    "entry/taskbridge.py": "2f15766091ff1be44d58128d690177c7756c75e06650a46f706533e6b31b12a6",
+    "tests/test_analysis.py": "d7ebbb5cde265443ba432515696fdc8be2be28476fcafba3551e30755d5cf784",
+    "tests/test_policy.py": "56a6513e1aff35ac9c24fd319ac518afd77bc3c3833df9482a6b739255e9e9db",
+    "tools/controls.py": "082eed1c437314d1a3097e93d36ef388df47dffe8b0ec6f7e2c2dacefe6874ce",
+    "tools/offline.py": "c714c09c03585c255978159cdd768ba6abcc6e4970edbcdc20d78aad39f2f370",
+    "tools/replays.py": "70e812c20ac1293596a2e07ec219d81dbed6654d2c84dc11e5e4bd3d2cbcd493",
+    "tools/run.py": "2c5678f449f6d6a2b750db7adde05e9bb9e4a3372af911b9a3573e6577ade8fa"
+  },
+  "frozen_baseline": "b761378f84c23942a616511ba8ff4a7774bc96953aa1f34ed691a6e20572ac75",
+  "model": null,
+  "judge": null,
+  "api_calls": 0,
+  "rows": [
+    {
+      "family": "export",
+      "name": "boundary",
+      "expected": "pass",
+      "original": "pass",
+      "saved": "pass",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "same quantity",
+      "expected": "pass",
+      "original": "pass",
+      "saved": "pass",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "below",
+      "expected": "fail",
+      "original": "pass",
+      "saved": "fail",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "wrong unit",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "missing field",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "malformed",
+      "expected": "unknown",
+      "original": "unknown",
+      "saved": "unknown",
+      "removed": "unknown"
+    },
+    {
+      "family": "export",
+      "name": "decimals",
+      "expected": "fail",
+      "original": "pass",
+      "saved": "fail",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "duplicate",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "string",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "boolean",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "unit absent",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "export",
+      "name": "unsupported",
+      "expected": "unknown",
+      "original": "pass",
+      "saved": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "edit",
+      "name": "same quantity",
+      "expected": "pass",
+      "original": {
+        "review": false,
+        "final": "pass"
+      },
+      "saved": {
+        "review": true,
+        "final": "pass"
+      }
+    },
+    {
+      "family": "edit",
+      "name": "below",
+      "expected": "fail",
+      "original": {
+        "review": false,
+        "final": "pass"
+      },
+      "saved": {
+        "review": true,
+        "final": "fail"
+      }
+    },
+    {
+      "family": "source",
+      "name": "current first",
+      "expected": "fail",
+      "first": "fail",
+      "matched": "fail",
+      "removed": "fail"
+    },
+    {
+      "family": "source",
+      "name": "obsolete first",
+      "expected": "fail",
+      "first": "pass",
+      "matched": "fail",
+      "removed": "pass"
+    },
+    {
+      "family": "source",
+      "name": "other equipment first",
+      "expected": "pass",
+      "first": "fail",
+      "matched": "pass",
+      "removed": "fail"
+    },
+    {
+      "family": "source",
+      "name": "other equipment last",
+      "expected": "pass",
+      "first": "pass",
+      "matched": "pass",
+      "removed": "pass"
+    },
+    {
+      "family": "source",
+      "name": "governing absent",
+      "expected": "unknown",
+      "first": "pass",
+      "matched": "unknown",
+      "removed": "pass"
+    },
+    {
+      "family": "source",
+      "name": "conflicting limits",
+      "expected": "unknown",
+      "first": "fail",
+      "matched": "unknown",
+      "removed": "fail"
+    },
+    {
+      "family": "source",
+      "name": "scope missing",
+      "expected": "unknown",
+      "first": "fail",
+      "matched": "unknown",
+      "removed": "fail"
+    },
+    {
+      "family": "source",
+      "name": "restored source",
+      "expected": "fail",
+      "first": "pass",
+      "matched": "fail",
+      "removed": "pass"
+    }
+  ],
+  "summary": {
+    "export": {
+      "kept": 3,
+      "repaired": 9
+    },
+    "edit": {
+      "kept": 1,
+      "repaired": 1
+    },
+    "source": {
+      "kept": 2,
+      "repaired": 6
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Kit Harbor and local Docker requirements passed
+base kit CLI parsed, wind only, judge unconfigured, stopped before dataset
+verify kit CLI parsed, wind only, judge unconfigured, stopped before dataset
+Codex exec arguments parsed in help mode, no solver launched

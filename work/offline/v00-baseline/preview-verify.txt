@@ -1,0 +1,4 @@
+Profile openai/gpt-6.3-astra verify – commands from C:\Users\matth\OneDrive\文件\PLE\ple
+uv run python -m kit check 'C:\Users\matth\OneDrive\文件\PLE\work\astra-verify' --env-file 'C:\Users\matth\OneDrive\文件\PLE\local.env'
+uv run python eval/run.py 'C:\Users\matth\OneDrive\文件\PLE\work\astra-verify' --env-file 'C:\Users\matth\OneDrive\文件\PLE\local.env' --out 'C:\Users\matth\OneDrive\文件\PLE\runs\astra-verify' --trials 1 --tasks wind-diaphragm-shear,heat-rejection-life-cycle-cost --no-export
+Dry run. --prepare creates the snapshot only. --execute includes potentially billable calls.

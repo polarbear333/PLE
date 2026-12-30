@@ -1,0 +1,20 @@
+test_cache_not_counted_twice (test_analysis.Experiments.test_cache_not_counted_twice) ... ok
+test_mismatched (test_analysis.Experiments.test_mismatched) ... ok
+test_wire (test_policy.BridgeTest.test_wire) ... Executing <Task pending name='Task-2' coro=<BridgeTest.test_wire() running at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:103> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.828 seconds
+ok
+test_final_model_guard (test_policy.ControlTests.test_final_model_guard) ... ok
+test_limit_boundaries (test_policy.ControlTests.test_limit_boundaries) ... ok
+test_modes (test_policy.ControlTests.test_modes) ... ok
+test_probability (test_policy.ControlTests.test_probability) ... ok
+test_snapshot (test_policy.ControlTests.test_snapshot) ... ok
+test_unknown (test_policy.ControlTests.test_unknown) ... ok
+test_controls (test_policy.PolicyTests.test_controls) ... Executing <Task finished name='Task-17' coro=<PolicyTests.test_controls() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:44> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.281 seconds
+ok
+test_memory_and_budget (test_policy.PolicyTests.test_memory_and_budget) ... ok
+test_probe_order (test_policy.PolicyTests.test_probe_order) ... ok
+test_repair (test_policy.PolicyTests.test_repair) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.433s
+
+OK

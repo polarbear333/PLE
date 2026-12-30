@@ -1,0 +1,2 @@
+ok: ple-lab, openai/gpt-6.3-astra; egress api.openai.com:443
+note: model_api openai/gpt-6.3-astra is a model of your own, which runs locally only: the competition accepts only google-cloud/<id> models (docs/models.md); a local run reads OPENAI_API_KEY from the environment or --env-file

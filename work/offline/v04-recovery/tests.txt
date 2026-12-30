@@ -1,0 +1,34 @@
+test_cache_not_counted_twice (test_analysis.Experiments.test_cache_not_counted_twice) ... ok
+test_mismatched (test_analysis.Experiments.test_mismatched) ... ok
+test_wire (test_policy.BridgeTest.test_wire) ... Executing <Task pending name='Task-2' coro=<BridgeTest.test_wire() running at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:103> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.657 seconds
+ok
+test_final_model_guard (test_policy.ControlTests.test_final_model_guard) ... ok
+test_limit_boundaries (test_policy.ControlTests.test_limit_boundaries) ... ok
+test_modes (test_policy.ControlTests.test_modes) ... ok
+test_probability (test_policy.ControlTests.test_probability) ... ok
+test_snapshot (test_policy.ControlTests.test_snapshot) ... ok
+test_unknown (test_policy.ControlTests.test_unknown) ... ok
+test_controls (test_policy.PolicyTests.test_controls) ... Executing <Task finished name='Task-17' coro=<PolicyTests.test_controls() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:44> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.296 seconds
+ok
+test_memory_and_budget (test_policy.PolicyTests.test_memory_and_budget) ... ok
+test_probe_order (test_policy.PolicyTests.test_probe_order) ... ok
+test_repair (test_policy.PolicyTests.test_repair) ... ok
+test_bad_input_and_size_are_recoverable (test_saved.SavedChecks.test_bad_input_and_size_are_recoverable) ... Executing <Task finished name='Task-37' coro=<SavedChecks.test_bad_input_and_size_are_recoverable() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:75> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.250 seconds
+ok
+test_binding_cases_and_ablation (test_saved.SavedChecks.test_binding_cases_and_ablation) ... Executing <Task finished name='Task-42' coro=<SavedChecks.test_binding_cases_and_ablation() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:47> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 1.250 seconds
+ok
+test_equivalent_limits_and_unresolved_binding (test_saved.SavedChecks.test_equivalent_limits_and_unresolved_binding) ... Executing <Task finished name='Task-47' coro=<SavedChecks.test_equivalent_limits_and_unresolved_binding() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:53> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.141 seconds
+ok
+test_exact_path_tokens_and_external_unit (test_saved.SavedChecks.test_exact_path_tokens_and_external_unit) ... Executing <Task finished name='Task-52' coro=<SavedChecks.test_exact_path_tokens_and_external_unit() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:66> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.391 seconds
+ok
+test_export_regressions (test_saved.SavedChecks.test_export_regressions) ... Executing <Task finished name='Task-57' coro=<SavedChecks.test_export_regressions() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:31> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.766 seconds
+ok
+test_protocol_dispatch_and_freshness (test_saved.SavedChecks.test_protocol_dispatch_and_freshness) ... ok
+test_repair_and_manual_value_cannot_erase_failure (test_saved.SavedChecks.test_repair_and_manual_value_cannot_erase_failure) ... Executing <Task finished name='Task-67' coro=<SavedChecks.test_repair_and_manual_value_cannot_erase_failure() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_saved.py:36> result=None created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.125 seconds
+ok
+test_scalar_close_to_boundary_retains_digits (test_saved.SavedChecks.test_scalar_close_to_boundary_retains_digits) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 4.275s
+
+OK

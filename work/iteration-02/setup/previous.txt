@@ -1,0 +1,5 @@
+i02-prior-v04-recovery: 23 identical rows
+i02-prior-v05-reserved: 6 identical rows
+i02-prior-p01-dev: 5 identical rows
+i02-prior-p02-reserved: 4 identical rows
+38 protected synthetic rows reproduced

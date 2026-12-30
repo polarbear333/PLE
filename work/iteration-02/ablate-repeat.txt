@@ -1,0 +1,504 @@
+i02-ablate-repeat e7b2bfcf728ce697ff0abb1cf28401c33eba0e21
+{
+  "inputs": {
+    "cases": "f20ce44c82f59b1d6e92ed8cf37808d8a322bf2686cbfbd32046d15502cd121e",
+    "plan": "ece64b02470fee579592d03d6e3e7c50c6db34c335ca58550f420bc045d9bd42",
+    "deliverable": "dedd085d038b9470af6b9c9425a0cf2728bd1bd6cb9ba24e15539e3279804648",
+    "lookup_budget": 1
+  },
+  "control": "i02-repeat",
+  "arms": {
+    "control": {
+      "cells": {
+        "inside/supplied": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "inside/select": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 8,
+          "correct": 9,
+          "supported": 8,
+          "wrong_source_pass": 3,
+          "false_pass": 2,
+          "unsupported_pass": 0,
+          "false_fail": 1,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "outside/supplied": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 0,
+          "picked": 0,
+          "correct": 2,
+          "supported": 0,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 12,
+          "excess_unresolved": 10,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 0
+          }
+        },
+        "outside/select": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 0,
+          "picked": 0,
+          "correct": 3,
+          "supported": 0,
+          "wrong_source_pass": 7,
+          "false_pass": 4,
+          "unsupported_pass": 1,
+          "false_fail": 3,
+          "unresolved": 0,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 12
+          }
+        }
+      },
+      "paired": {
+        "inside/supplied": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 12,
+          "both_unsupported": 0,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "inside/select": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 8,
+          "both_unsupported": 4,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "outside/supplied": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 12,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "outside/select": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 12,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        }
+      },
+      "protected": true
+    },
+    "recall": {
+      "cells": {
+        "inside/supplied": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "inside/select": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 8,
+          "correct": 9,
+          "supported": 8,
+          "wrong_source_pass": 3,
+          "false_pass": 2,
+          "unsupported_pass": 0,
+          "false_fail": 1,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "outside/supplied": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "outside/select": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 12,
+          "picked": 8,
+          "correct": 9,
+          "supported": 8,
+          "wrong_source_pass": 3,
+          "false_pass": 2,
+          "unsupported_pass": 0,
+          "false_fail": 1,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        }
+      },
+      "paired": {
+        "inside/supplied": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 12,
+          "both_unsupported": 0,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "inside/select": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 8,
+          "both_unsupported": 4,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "outside/supplied": {
+          "repairs": 12,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 0,
+          "verdict_gains": 10,
+          "verdict_losses": 0
+        },
+        "outside/select": {
+          "repairs": 8,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 4,
+          "verdict_gains": 6,
+          "verdict_losses": 0
+        }
+      },
+      "protected": true
+    },
+    "date": {
+      "cells": {
+        "inside/supplied": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "inside/select": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "outside/supplied": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 0,
+          "picked": 0,
+          "correct": 2,
+          "supported": 0,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 12,
+          "excess_unresolved": 10,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 0
+          }
+        },
+        "outside/select": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 0,
+          "picked": 0,
+          "correct": 2,
+          "supported": 0,
+          "wrong_source_pass": 4,
+          "false_pass": 2,
+          "unsupported_pass": 1,
+          "false_fail": 2,
+          "unresolved": 4,
+          "excess_unresolved": 4,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 8,
+            "exec": 8
+          }
+        }
+      },
+      "paired": {
+        "inside/supplied": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 12,
+          "both_unsupported": 0,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "inside/select": {
+          "repairs": 4,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 8,
+          "both_unsupported": 0,
+          "verdict_gains": 3,
+          "verdict_losses": 0
+        },
+        "outside/supplied": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 12,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "outside/select": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 12,
+          "verdict_gains": 0,
+          "verdict_losses": 1
+        }
+      },
+      "protected": true
+    },
+    "both": {
+      "cells": {
+        "inside/supplied": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "inside/select": {
+          "n": 12,
+          "initial_coverage": 12,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "outside/supplied": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        },
+        "outside/select": {
+          "n": 12,
+          "initial_coverage": 0,
+          "coverage": 12,
+          "picked": 12,
+          "correct": 12,
+          "supported": 12,
+          "wrong_source_pass": 0,
+          "false_pass": 0,
+          "unsupported_pass": 0,
+          "false_fail": 0,
+          "unresolved": 2,
+          "excess_unresolved": 0,
+          "calls": {
+            "remember_fact": 240,
+            "lookup": 12,
+            "check_limit": 12,
+            "exec": 10
+          }
+        }
+      },
+      "paired": {
+        "inside/supplied": {
+          "repairs": 0,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 12,
+          "both_unsupported": 0,
+          "verdict_gains": 0,
+          "verdict_losses": 0
+        },
+        "inside/select": {
+          "repairs": 4,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 8,
+          "both_unsupported": 0,
+          "verdict_gains": 3,
+          "verdict_losses": 0
+        },
+        "outside/supplied": {
+          "repairs": 12,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 0,
+          "verdict_gains": 10,
+          "verdict_losses": 0
+        },
+        "outside/select": {
+          "repairs": 12,
+          "losses": 0,
+          "new_wrong_pass": 0,
+          "kept": 0,
+          "both_unsupported": 0,
+          "verdict_gains": 9,
+          "verdict_losses": 0
+        }
+      },
+      "protected": true
+    }
+  }
+}

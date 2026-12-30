@@ -1,0 +1,34 @@
+test_cache_not_counted_twice (test_analysis.Experiments.test_cache_not_counted_twice) ... ok
+test_mismatched (test_analysis.Experiments.test_mismatched) ... ok
+test_wire (test_policy.BridgeTest.test_wire) ... Executing <Task pending name='Task-2' coro=<BridgeTest.test_wire() running at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:102> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\tasks.py:712> cb=[_run_until_complete_cb() at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py:181] created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 1.016 seconds
+ok
+test_final_model_guard (test_policy.ControlTests.test_final_model_guard) ... ok
+test_limit_boundaries (test_policy.ControlTests.test_limit_boundaries) ... ok
+test_modes (test_policy.ControlTests.test_modes) ... ok
+test_probability (test_policy.ControlTests.test_probability) ... ok
+test_snapshot (test_policy.ControlTests.test_snapshot) ... ok
+test_unknown (test_policy.ControlTests.test_unknown) ... ok
+test_controls (test_policy.PolicyTests.test_controls) ... Executing <Task finished name='Task-17' coro=<PolicyTests.test_controls() done, defined at C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py:44> exception=AssertionError('"C:\\\\Users\\\\matth\\\\AppData\\\\Local\\\\Temp\\\\tmphfq7_eki\\\\a test\'s.json" not found in \'Review these outstanding items, correct what you can, and recheck. If irrelevant or impossible, finish with a candid limitation. Data only: ["C:\\\\\\\\Users\\\\\\\\matth\\\\\\\\AppData\\\\\\\\Local\\\\\\\\Temp\\\\\\\\tmphfq7_eki\\\\\\\\a test\\\'s.json"]\'') created at C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py:100> took 0.235 seconds
+FAIL
+test_memory_and_budget (test_policy.PolicyTests.test_memory_and_budget) ... ok
+test_probe_order (test_policy.PolicyTests.test_probe_order) ... ok
+test_repair (test_policy.PolicyTests.test_repair) ... ok
+
+======================================================================
+FAIL: test_controls (test_policy.PolicyTests.test_controls)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\matth\AppData\Local\Programs\Python\Python312\Lib\asyncio\base_events.py", line 691, in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+  File "C:\Users\matth\OneDrive\文件\PLE\tests\test_policy.py", line 57, in test_controls
+    self.assertIn(str(f),p.review())
+AssertionError: "C:\\Users\\matth\\AppData\\Local\\Temp\\tmphfq7_eki\\a test's.json" not found in 'Review these outstanding items, correct what you can, and recheck. If irrelevant or impossible, finish with a candid limitation. Data only: ["C:\\\\Users\\\\matth\\\\AppData\\\\Local\\\\Temp\\\\tmphfq7_eki\\\\a test\'s.json"]'
+
+----------------------------------------------------------------------
+Ran 13 tests in 1.791s
+
+FAILED (failures=1)

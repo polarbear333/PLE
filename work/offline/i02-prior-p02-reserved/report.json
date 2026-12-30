@@ -1,0 +1,210 @@
+{
+  "synthetic_only": true,
+  "label": "i02-prior-p02-reserved",
+  "phase": "ranking-reserved",
+  "utc": "2026-12-29T23:53:41.189527+00:00",
+  "python": "3.12.16",
+  "revision": "a52a9af4e6ba0b01aa46fdfc36cb309376ebe632",
+  "instructions_chars": 575,
+  "files": {
+    "entry/harness.py": "851bb0df2aaf2f618b833ffba8544eebbd3639b6e16cacd66e0a98e93eb33cf8",
+    "entry/serve.py": "2b5f4701bb2875ce25d598dfa8a68a8d6dd583ab417135b947ecabea9191d890",
+    "entry/taskbridge.py": "2f15766091ff1be44d58128d690177c7756c75e06650a46f706533e6b31b12a6",
+    "tests/test_analysis.py": "d7ebbb5cde265443ba432515696fdc8be2be28476fcafba3551e30755d5cf784",
+    "tests/test_policy.py": "56a6513e1aff35ac9c24fd319ac518afd77bc3c3833df9482a6b739255e9e9db",
+    "tests/test_retention.py": "55976274a22d35f7af08b5d60d91980eef26ce5e9d6b67ee8f3cf1e61a7ce145",
+    "tests/test_saved.py": "d15e4cae1f4606805edf70e61feca0a242437d3cddaf4d40ce72a447e0e1f126",
+    "tools/controls.py": "082eed1c437314d1a3097e93d36ef388df47dffe8b0ec6f7e2c2dacefe6874ce",
+    "tools/offline.py": "547135ee027e438aedceef675327302cc9cc98656064dc22f0835ea226ff8722",
+    "tools/probes.py": "939336e21952202a9a036dd25ea23c2f5584a2fff93130e9265a2a56862ebc6f",
+    "tools/replay_previous.py": "dd5c9d8c0267008fc881aa1280747842fd47b4fe0950d70a7e86fe01cda3e4bb",
+    "tools/replays.py": "70e812c20ac1293596a2e07ec219d81dbed6654d2c84dc11e5e4bd3d2cbcd493",
+    "tools/run.py": "2c5678f449f6d6a2b750db7adde05e9bb9e4a3372af911b9a3573e6577ade8fa"
+  },
+  "frozen_baseline": "b761378f84c23942a616511ba8ff4a7774bc96953aa1f34ed691a6e20572ac75",
+  "model": null,
+  "judge": null,
+  "api_calls": 0,
+  "rows": [
+    {
+      "name": "costly evidence",
+      "budget": 4,
+      "probes": [
+        {
+          "name": "drawing",
+          "p": 0.3,
+          "impact": 12,
+          "cost": 4,
+          "missed": 7
+        },
+        {
+          "name": "date",
+          "p": 0.4,
+          "impact": 3,
+          "cost": 1,
+          "missed": 0
+        },
+        {
+          "name": "label",
+          "p": 0.25,
+          "impact": 1,
+          "cost": 1,
+          "missed": 0
+        }
+      ],
+      "results": {
+        "w1": {
+          "taken": [
+            "date",
+            "label"
+          ],
+          "cost": 2,
+          "residual": 7
+        },
+        "w0.5": {
+          "taken": [
+            "drawing"
+          ],
+          "cost": 4,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "name": "two cheap repairs",
+      "budget": 2,
+      "probes": [
+        {
+          "name": "annex",
+          "p": 0.25,
+          "impact": 6,
+          "cost": 2,
+          "missed": 0
+        },
+        {
+          "name": "sign",
+          "p": 0.45,
+          "impact": 2,
+          "cost": 1,
+          "missed": 2
+        },
+        {
+          "name": "unit",
+          "p": 0.3,
+          "impact": 2,
+          "cost": 1,
+          "missed": 2
+        }
+      ],
+      "results": {
+        "w1": {
+          "taken": [
+            "sign",
+            "unit"
+          ],
+          "cost": 2,
+          "residual": 0
+        },
+        "w0.5": {
+          "taken": [
+            "annex"
+          ],
+          "cost": 2,
+          "residual": 4
+        }
+      }
+    },
+    {
+      "name": "fixed order",
+      "budget": 2,
+      "probes": [
+        {
+          "name": "current",
+          "p": 0.5,
+          "impact": 6,
+          "cost": 2,
+          "missed": 4
+        },
+        {
+          "name": "alias",
+          "p": 0.5,
+          "impact": 1,
+          "cost": 1,
+          "missed": 0
+        }
+      ],
+      "results": {
+        "w1": {
+          "taken": [
+            "current"
+          ],
+          "cost": 2,
+          "residual": 0
+        },
+        "w0.5": {
+          "taken": [
+            "current"
+          ],
+          "cost": 2,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "name": "out of reach",
+      "budget": 1,
+      "probes": [
+        {
+          "name": "spec",
+          "p": 0.4,
+          "impact": 8,
+          "cost": 2,
+          "missed": 6
+        },
+        {
+          "name": "label",
+          "p": 0.5,
+          "impact": 1,
+          "cost": 1,
+          "missed": 1
+        }
+      ],
+      "results": {
+        "w1": {
+          "taken": [
+            "label"
+          ],
+          "cost": 1,
+          "residual": 6
+        },
+        "w0.5": {
+          "taken": [
+            "label"
+          ],
+          "cost": 1,
+          "residual": 6
+        }
+      }
+    }
+  ],
+  "summary": {
+    "w1": {
+      "residual": 13,
+      "cost": 7,
+      "lookups": 6,
+      "better": 0,
+      "worse": 0,
+      "ties": 4
+    },
+    "w0.5": {
+      "residual": 10,
+      "cost": 9,
+      "lookups": 4,
+      "better": 1,
+      "worse": 1,
+      "ties": 2
+    },
+    "choice": "w1",
+    "frozen": "i02-prior-p01-dev"
+  }
+}

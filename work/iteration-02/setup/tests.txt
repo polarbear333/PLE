@@ -1,0 +1,36 @@
+test_cache_not_counted_twice (test_analysis.Experiments.test_cache_not_counted_twice) ... ok
+test_mismatched (test_analysis.Experiments.test_mismatched) ... ok
+test_wire (test_policy.BridgeTest.test_wire) ... Executing <Task pending name='Task-2' coro=<BridgeTest.test_wire() running at /home/matth/PLE/tests/test_policy.py:103> wait_for=<_GatheringFuture pending cb=[Task.task_wakeup()] created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/tasks.py:712> cb=[_run_until_complete_cb() at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/base_events.py:181] created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:100> took 0.548 seconds
+ok
+test_final_model_guard (test_policy.ControlTests.test_final_model_guard) ... ok
+test_limit_boundaries (test_policy.ControlTests.test_limit_boundaries) ... ok
+test_modes (test_policy.ControlTests.test_modes) ... ok
+test_probability (test_policy.ControlTests.test_probability) ... ok
+test_snapshot (test_policy.ControlTests.test_snapshot) ... ok
+test_unknown (test_policy.ControlTests.test_unknown) ... ok
+test_controls (test_policy.PolicyTests.test_controls) ... ok
+test_memory_and_budget (test_policy.PolicyTests.test_memory_and_budget) ... ok
+test_probe_order (test_policy.PolicyTests.test_probe_order) ... ok
+test_repair (test_policy.PolicyTests.test_repair) ... ok
+test_both_edits_need_a_new_comparison (test_retention.Retention.test_both_edits_need_a_new_comparison) ... Executing <Task finished name='Task-36' coro=<Retention.test_both_edits_need_a_new_comparison() done, defined at /home/matth/PLE/tests/test_retention.py:22> result=None created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:100> took 0.341 seconds
+ok
+test_reject_aggregate_gain_with_one_loss (test_retention.Retention.test_reject_aggregate_gain_with_one_loss) ... ok
+test_retain_incumbent_on_ties (test_retention.Retention.test_retain_incumbent_on_ties) ... ok
+test_second_layout_is_now_a_regression_suite (test_retention.Retention.test_second_layout_is_now_a_regression_suite) ... Executing <Task finished name='Task-49' coro=<Retention.test_second_layout_is_now_a_regression_suite() done, defined at /home/matth/PLE/tests/test_retention.py:15> result=None created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:100> took 0.464 seconds
+ok
+test_bad_input_and_size_are_recoverable (test_saved.SavedChecks.test_bad_input_and_size_are_recoverable) ... ok
+test_binding_cases_and_ablation (test_saved.SavedChecks.test_binding_cases_and_ablation) ... Executing <Task finished name='Task-59' coro=<SavedChecks.test_binding_cases_and_ablation() done, defined at /home/matth/PLE/tests/test_saved.py:47> result=None created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:100> took 0.373 seconds
+ok
+test_equivalent_limits_and_unresolved_binding (test_saved.SavedChecks.test_equivalent_limits_and_unresolved_binding) ... ok
+test_exact_path_tokens_and_external_unit (test_saved.SavedChecks.test_exact_path_tokens_and_external_unit) ... Executing <Task finished name='Task-69' coro=<SavedChecks.test_exact_path_tokens_and_external_unit() done, defined at /home/matth/PLE/tests/test_saved.py:66> result=None created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:100> took 0.107 seconds
+ok
+test_export_regressions (test_saved.SavedChecks.test_export_regressions) ... Executing <Task finished name='Task-74' coro=<SavedChecks.test_export_regressions() done, defined at /home/matth/PLE/tests/test_saved.py:31> result=None created at /home/matth/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/lib/python3.12/asyncio/runners.py:100> took 0.212 seconds
+ok
+test_protocol_dispatch_and_freshness (test_saved.SavedChecks.test_protocol_dispatch_and_freshness) ... ok
+test_repair_and_manual_value_cannot_erase_failure (test_saved.SavedChecks.test_repair_and_manual_value_cannot_erase_failure) ... ok
+test_scalar_close_to_boundary_retains_digits (test_saved.SavedChecks.test_scalar_close_to_boundary_retains_digits) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 2.356s
+
+OK

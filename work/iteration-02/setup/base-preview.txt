@@ -1,0 +1,4 @@
+Profile openai/gpt-6.3-astra base – commands from /home/matth/PLE/ple
+uv run python -m kit check /home/matth/PLE/work/i02-wsl-base --env-file /home/matth/PLE/local.env
+uv run python eval/run.py /home/matth/PLE/work/i02-wsl-base --env-file /home/matth/PLE/local.env --out /home/matth/PLE/runs/i02-wsl-base --trials 1 --tasks wind-diaphragm-shear,heat-rejection-life-cycle-cost --no-export
+Dry run. --prepare creates the snapshot only. --execute includes potentially billable calls.
