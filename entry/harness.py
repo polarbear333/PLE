@@ -187,6 +187,7 @@ async def read_cell(saved, supplied_unit, bash):
 class Register:
     """One task's sourced clauses. A match proves representation, not authority."""
     def __init__(self):
+        self.source_index = None
         self.records = {}
         self.location = None
         self.results = {}
@@ -315,13 +316,15 @@ class Register:
             self.repaired += len(self.previous[1] - missing)
             self.introduced += len(missing - self.previous[1])
         self.previous = (dict(cols), missing)
+        advice = self.source_index.advice(saved) if self.source_index and start==0 else {}
         return json.dumps({"coverage_complete": not issues, "matched_count": len(matched),
                            "matched_rows": dict(list(matched.items())[:32]),
                            "located_rows": dict(list(located.items())[:32]),
                            "missing_count": len(missing), "unresolved": issues[start:start+12],
                            "next_issue_offset": start+12 if start+12 < len(issues) else None,
                            "unresolved_count": len(issues), "location": location,
-                           "scope": "Only recorded clauses. Source authority and engineering remain independent."})
+                           "scope": "Only recorded clauses. Source authority and engineering remain independent.",
+                           **advice})
 
 LIMIT_FIELDS = {"op": {"type": "string", "enum": list(OPS)}, "limit": NUM, "limit_unit": STR}
 IDENTITY = {"scope": STR, "revision": STR}
@@ -380,7 +383,10 @@ def field(s, n=128):
     return s.strip()
 
 class Policy:
-    def __init__(self, mode, *, register=False):
+    def __init__(self, mode, *, register=False, feedback="original"):
+        if feedback not in ("original", "priority", "group", "combined"):
+            raise ValueError("Invalid feedback")
+        self.feedback = feedback
         if mode not in MODES:
             raise ValueError("Invalid PLE_POLICY")
         self.mode = mode
@@ -576,17 +582,37 @@ class Policy:
                           omissions_repaired=reg.repaired, omissions_introduced=reg.introduced)
         return counts
 
-    def review(self):
-        if not self.verify or self.reviews >= 2:
-            return ""
+    def review_items(self):
         issues = self.saved_issues() + [k for k,v in self.checks.items() if not v]
         if self.register:
-            issues = self.register.issues() + issues
+            rows = self.register.issues()
+            if self.feedback in ("group", "combined"):
+                groups = {}
+                for key in self.register.records:
+                    status = self.register.results.get(key, "needs register check")
+                    if status != "matched":
+                        groups.setdefault(status, []).append(key)
+                rows = [f"{status} ({len(keys)}), example {keys[0]}"
+                        for status, keys in sorted(groups.items(),
+                            key=lambda pair: (pair[0] != "missing document/clause",
+                                              pair[0].startswith("unverified fields")))]
+            if self.feedback in ("priority", "combined"):
+                issues = ([f"{k} (saved: failed)" for k,v in self.saved_checks.items() if v=="failed"]
+                          + [k for k,v in self.checks.items() if not v] + rows
+                          + [f"{k} (saved: {v})" for k,v in self.saved_checks.items() if v not in ("ok","failed")])
+            else:
+                issues = rows + issues
         issues.extend(k for k,v in self.files.items() if v != "ok")
         if not self.files and not self.reviews:
             issues.append("No file checked. If files are required, check each final path.")
         if self.mode == "adaptive":
             issues.extend(k for k,v in self.facts.items() if v["state"] == "conflict")
+        return issues
+
+    def review(self):
+        if not self.verify or self.reviews >= 2:
+            return ""
+        issues = self.review_items()
         if not issues:
             return ""
         self.reviews += 1

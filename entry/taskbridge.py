@@ -102,6 +102,8 @@ class Session:
         else None
     )
     self.final_message = ""
+    # In strict mode only the fixed publisher can set this session's status.
+    self.confirmed_only = os.environ.get("PLE_STRICT") == "1"
     self.cancelled = asyncio.Event()
     self._ids = itertools.count(1)
     self._waiting: dict[str, asyncio.Future[dict[str, Any]]] = {}
@@ -593,7 +595,7 @@ async def _session(ws: Any, handler: Any) -> None:
           "type": "done",
           "final_message": _final(
               answer
-              if isinstance(answer, str) and answer
+              if not session.confirmed_only and isinstance(answer, str) and answer
               else session.final_message
           ),
       })
@@ -632,7 +634,7 @@ async def _session(ws: Any, handler: Any) -> None:
       )
       final = (
           answer
-          if isinstance(answer, str) and answer
+          if not session.confirmed_only and isinstance(answer, str) and answer
           else session.final_message
       )
       await session.send({

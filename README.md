@@ -1,5 +1,9 @@
 # PLE Lab
 
+**Iteration 06.** [Interim results](research/iteration-06-results.md) · [Wind](research/iteration-06-wind-results.md) · [Heat](research/iteration-06-heat-results.md) · [Reproduction](research/iteration-06-runbook.md). Both Qwen4 pilot baselines have kit measurements. Synthetic decision improvements did not meet the protection criteria.
+
+**Iteration 05.** [Research design](research/iteration-05.md) · [Measured offline outcomes](research/iteration-05-results.md) · [Reproduction and scope](research/iteration-05-runbook.md). The experimental controller and isolated worker are opt-in. No learned policy has been promoted.
+
 A Codex workspace for developing a portable engineering agent. Codex and GPT-6.3 Astra write and test code in the outer loop. The submission itself runs one model through the competition WebSocket protocol. You can keep the same code when selecting Gemini 4 Argon or Claude Opus 5.5.
 
 **Start here.** Open the extracted PLE-Lab folder in Codex. Read the two notebooks offline or run the toy controls immediately. No API key is needed for this first step. This is a starter with no PLE score of its own.

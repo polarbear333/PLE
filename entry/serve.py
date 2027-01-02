@@ -98,6 +98,25 @@ MIN_OUTPUT = 1024  # the fewest output tokens to ask for
 UNREAD_KEEP = 600
 # tokens left free in the window, since tokenizers count a little differently
 CONTEXT_MARGIN = 1024
+# A complete numeric diagnostic from the endpoint, never from project text.
+OVERAGE = re.compile(
+    r"context window:\s*prompt \(([1-9]\d{0,8}) tokens\) \+ max tokens"
+    r" \(([1-9]\d{0,8})\) exceeds the context \(([1-9]\d{0,8})\)", re.I
+)
+
+
+def fit_retry(error: str, sent: int) -> int | None:
+  """Bound one retry without changing evidence or future turn settings."""
+  triples = OVERAGE.findall(error)
+  if len(triples) != 1:
+    return None
+  prompt, output, window = map(int, triples[0])
+  available = window - prompt - CONTEXT_MARGIN
+  if output <= sent and prompt + output > window and MIN_OUTPUT <= available < sent:
+    return available
+  return None
+
+
 # How endpoints word an error refusing a parameter or value outright, unlike one
 # that names a smaller maximum.
 UNSUPPORTED = re.compile(
@@ -805,7 +824,36 @@ class Agent:
   def __init__(self, session: taskbridge.Session):
     self.session = session
     self.policy = Policy(os.environ.get("PLE_POLICY", "adaptive"),
-                         register=os.environ.get("PLE_REGISTER") == "1")
+                         register=os.environ.get("PLE_REGISTER") == "1",
+                         feedback=os.environ.get("PLE_FEEDBACK", "original"))
+    self.timings = []
+    self.tool_seconds = 0.0
+    self.strict = os.environ.get("PLE_STRICT") == "1"
+    self.context_fit = os.environ.get("PLE_CONTEXT_FIT") == "1"
+    self.delivery_review = None
+    delivery = os.environ.get("PLE_DELIVERY_REVIEW")
+    if delivery is not None:
+      if (delivery not in ("0", "1") or self.strict or self.policy.mode != "verify"
+          or self.policy.register or self.context_fit or self.policy.feedback != "original"):
+        raise ValueError("Delivery review requires isolated verification")
+      from delivery_review import DeliveryReview
+      self.delivery_review = DeliveryReview(session, self.policy, delivery == "1")
+    source_mode = os.environ.get("PLE_SOURCE_INDEX", "off")
+    self.source_index = None
+    if source_mode != "off":
+      if self.strict or not self.policy.register:
+        raise ValueError("The source index needs register verification")
+      from source_index import SourceIndex
+      self.source_index = self.policy.register.source_index = SourceIndex(source_mode)
+    self.general = None
+    switch = os.environ.get("PLE_CONTROLLER")
+    if switch is not None:
+      if (switch not in ("0","1") or self.strict or self.context_fit or delivery is not None
+          or source_mode != "off" or self.policy.feedback != "original"
+          or self.policy.mode not in ("base","verify") or (switch=="1" and self.policy.mode!="base")):
+        raise ValueError("General controller requires a separate ordinary base arm")
+      from general import General
+      self.general = General(session, self.policy, switch=="1", os.environ.get("PLE_METRICS")=="1")
     self.tools = list(TOOLS) + self.policy.tools(tool)
     self.mcp: dict[str, tuple[MCPServer, dict[str, Any]]] = {}
     self.messages: list[dict[str, Any]] = []
@@ -822,6 +870,17 @@ class Agent:
     self.effort = {"reasoning_effort": EFFORT}
     # whether calls go to the Responses API rather than Chat Completions
     self.responses = MODEL.lower().startswith(RESPONSES_MODELS)
+    self.plan = os.environ.get("PLE_PLAN") == "1"
+    self.guard = None
+    if self.plan:
+      self.responses = True
+      if self.general:
+        self.general.stats.update(cuts=0, summaries=0)
+    if os.environ.get("PLE_COMPLETION_GUARD") == "1":
+      if not self.plan or not self.general or not self.general.enabled:
+        raise ValueError("Completion guard requires the isolated development controller")
+      from guard_repair import Guard
+      self.guard = Guard(self, (MODEL, client, response_input))
     self.finish_margin = FINISH_MARGIN_SEC
 
   async def quiet(self, *args, **kwargs):
@@ -834,6 +893,9 @@ class Agent:
     Returns:
       The final summary message produced by the agent.
     """
+    if self.strict:
+      from strict import run_strict
+      return await run_strict(self, tool, (openai.OpenAIError, OutOfTime))
     mcp = await self.connect_mcp()
     left = self.session.time_left()
     # time kept for the final summary: FINISH_MARGIN_SEC, or a quarter of a
@@ -894,6 +956,8 @@ class Agent:
           continue
         if visible(reply.text) or nudges >= 2:
           review = self.policy.review()
+          if not review and text and self.general:
+            review = await self.general.schedule(self, True)
           if review and text and (left is None or left > self.finish_margin + 45):
             self.policy.counts["review_prompts"] += 1
             self.messages.append({"role": "user", "content": review})
@@ -915,6 +979,10 @@ class Agent:
             if isinstance(args, dict)
             else args
         )
+        if self.general and isinstance(args, dict):
+          self.general.observe(call["name"], args, result, self.mcp)
+        if self.delivery_review and isinstance(args, dict):
+          self.delivery_review.observe(call["name"], args, self.session.time_left())
         if reply.finish == "length" and isinstance(args, str):
           result += (
               f" Your reply hit the {self.max_output}-token output limit; write"
@@ -928,6 +996,13 @@ class Agent:
         self.messages[-1]["content"] += f"\n[{int(left // 60)} minutes left]"
       if self.prompt_tokens > self.compact_at():
         await self.compact()
+      # Append to the last tool observation at an existing decision. No extra
+      # model turn, automatic command, or change to the normal finish reviews.
+      if self.general and self.messages[-1]["role"] == "tool":
+        self.messages[-1]["content"] += await self.general.schedule(self, False)
+      if self.delivery_review and self.messages[-1]["role"] == "tool":
+        self.messages[-1]["content"] += self.delivery_review.reminder(
+            self.session, self.finish_margin)
 
   async def finish(self, why: str) -> str:
     """Prompts the model for a final summary without tools when time is up.
@@ -1093,23 +1168,38 @@ class Agent:
     """
     reserve = self.finish_margin if reserve is None else reserve
     waits = iter(RETRY_WAITS)
+    fit_available = self.context_fit
+    retry_cap = None
+    repeated = False
     while True:
       try:
-        reply = await self.stream(self.messages, tool_choice, reserve, head)
+        if getattr(self, "plan", False) and self.general:
+          c = self.general.stats
+          c["retries"] = c.get("retries", 0) + int(repeated)
+          repeated = True
+        cap, retry_cap = retry_cap, None
+        reply = await self.stream(self.messages, tool_choice, reserve, head, retry_cap=cap)
         if reply.finish is None:
           raise StreamCut("the stream ended without a finish reason")
         await self.record(reply)
         return reply
-      except openai.APIStatusError as exc:
-        if exc.status_code == 400 and await self.remedy(str(exc)):
-          continue
+      except (openai.APIStatusError, StreamBadRequest) as exc:
+        if isinstance(exc, StreamBadRequest) or exc.status_code == 400:
+          if fit_available:
+            retry_cap = fit_retry(str(exc), self.max_output)
+            if retry_cap is not None:
+              left = self.session.time_left()
+              if left is not None and left <= reserve:
+                raise OutOfTime("no time for a smaller request") from exc
+              fit_available = False
+              self.policy.counts["context_fit_retries"] += 1
+              continue
+          if await self.remedy(str(exc)):
+            continue
+          raise
         if not (exc.status_code in (408, 409, 429) or exc.status_code >= 500):
           raise
         failure = exc
-      except StreamBadRequest as exc:
-        if await self.remedy(str(exc)):
-          continue
-        raise
       # a connection error, a timeout, or a stream that errored or ended early
       except (openai.APIError, StreamCut) as exc:
         failure = exc
@@ -1322,12 +1412,26 @@ class Agent:
         // 4
     )
 
-  async def stream(
+  async def stream(self, *args, **kwargs):
+    if os.environ.get("PLE_METRICS") != "1":
+      return await self._stream(*args, **kwargs)
+    import time
+    start = time.monotonic()
+    record = {}
+    self.timings.append(record)
+    try:
+      return await self._stream(*args, **kwargs)
+    finally:
+      record["client_seconds"] = time.monotonic() - start
+
+  async def _stream(
       self,
       messages: list[dict[str, Any]],
       tool_choice: str,
       reserve: float,
       head: str | None = None,
+      *,
+      retry_cap: int | None = None,
   ) -> Reply:
     """Streams a single chat completion call up to `reserve` seconds before end.
 
@@ -1336,6 +1440,7 @@ class Agent:
 
     Args:
       messages: Conversation message list to send.
+      retry_cap: Optional cap for this request only.
       tool_choice: OpenAI `tool_choice` setting (`"auto"` or `"none"`).
       reserve: Seconds to hold back before the session deadline.
       head: Prefix text from an earlier truncated response, or `None`.
@@ -1349,6 +1454,8 @@ class Agent:
     """
     left = self.session.time_left()
     self.max_output = self.output_limit()
+    if retry_cap is not None:
+      self.max_output = min(self.max_output, retry_cap)
     reply = Reply()
 
     async def read():
@@ -1366,6 +1473,13 @@ class Agent:
           **{self.token_limit: self.max_output},
       )
       async for chunk in stream:
+        timing = getattr(chunk, "timings", None)
+        if self.timings and isinstance(timing, dict):
+          record = self.timings[-1]
+          for key in ("prompt_ms", "predicted_ms"):
+            value = timing.get(key)
+            if type(value) in (int, float) and 0 <= value < float("inf"):
+              record[key] = value
         reply.usage = chunk.usage or reply.usage
         if not chunk.choices:
           continue
@@ -1384,7 +1498,7 @@ class Agent:
     try:
       await asyncio.wait_for(read(), None if left is None else left - reserve)
     except (asyncio.TimeoutError, asyncio.CancelledError) as exc:
-      if head is not None:
+      if head is not None and not self.strict:
         self.session.final_message = (
             visible(head + reply.text) or self.session.final_message
         )
@@ -1429,6 +1543,21 @@ class Agent:
       StreamCut: If the stream reports a transient error.
       StreamBadRequest: If the stream reports a non-retryable bad request.
     """
+    if self.plan:
+      from plan_response import request
+      done = await request(client, MODEL, response_input(messages),
+                           self.tools if tool_choice != "none" else [], tool_choice)
+      reply.extra = {"output_items": done["output"]}
+      reply.text = "".join(
+          part.get("text", "") for item in done["output"] if item["type"] == "message"
+          for part in item.get("content", []) if part["type"] == "output_text")
+      for item in done["output"]:
+        if item["type"] == "function_call":
+          reply.calls[len(reply.calls)] = dict(id=item["call_id"], name=item["name"],
+              arguments=item["arguments"], extra={}, function_extra={})
+      reply.usage = done["accounting"]
+      reply.finish = "tool_calls" if reply.calls else "stop"
+      return
     effort = self.effort.get("reasoning_effort")
     stream = await client.responses.create(
         model=MODEL,
@@ -1511,6 +1640,16 @@ class Agent:
     )
 
   async def run_tool(self, name: str, args: dict[str, Any]) -> str:
+    if os.environ.get("PLE_METRICS") != "1":
+      return await self._run_tool(name, args)
+    import time
+    started = time.monotonic()
+    try:
+      return await self._run_tool(name, args)
+    finally:
+      self.tool_seconds += time.monotonic() - started
+
+  async def _run_tool(self, name: str, args: dict[str, Any]) -> str:
     """Dispatches a tool call by `name` and returns its clipped text output.
 
     Args:
@@ -1521,6 +1660,8 @@ class Agent:
     Returns:
       The tool output or error string.
     """
+    if self.strict:
+      return "Direct operations disabled."
     if self.policy.handles(name):
       try:
         return await self.policy.call(name, args, self.bash)
@@ -1528,6 +1669,8 @@ class Agent:
         return "File inspection failed in the task container."
     if name in ("bash", "write_file", "edit_file", "mcp_call") or name in self.mcp:
       self.policy.invalidate()
+    if self.source_index and name in ("write_file", "edit_file"):
+      self.source_index.observe(name, "")
     try:
       if name == "mcp_call":
         name, args = str(args.get("tool", "")), args.get("arguments") or {}
@@ -1545,11 +1688,12 @@ class Agent:
           "write_file": self.write_file,
           "edit_file": self.edit_file,
       }.get(name)
-      return (
-          clip(await handler(**args))
-          if handler
-          else f"error: there is no tool named {name}"
-      )
+      if not handler:
+        return f"error: there is no tool named {name}"
+      result = clip(await handler(**args))
+      if self.source_index and name in ("bash", "read_file"):
+        self.source_index.observe(name, result)
+      return result
     except taskbridge.TaskError as exc:
       return f"error: {exc}"
     except (
@@ -1713,6 +1857,8 @@ class Agent:
         )
         cuts.append(n)
     if cuts:
+      if getattr(self, "plan", False) and self.general:
+        self.general.stats["cuts"] += len(cuts)
       await self.quiet(f"context: cut {len(cuts)} old tool results")
       self.prompt_tokens = self.estimate_prompt_tokens()
       if (
@@ -1765,6 +1911,8 @@ class Agent:
         }]
         + self.messages[cut:]
     )
+    if getattr(self, "plan", False) and self.general:
+      self.general.stats["summaries"] += 1
     await self.quiet(f"context: replaced {cut - 2} messages with notes")
     self.prompt_tokens = self.estimate_prompt_tokens()
     return True
@@ -1810,10 +1958,23 @@ async def solve(session: taskbridge.Session) -> str:
   
   try:
     agent = Agent(session)
+    import time
+    start = time.monotonic()
     try:
-      return await agent.run()
+      answer = await agent.run()
+      if agent.general and agent.general.metrics:
+        agent.general.claim(answer)
+        if agent.guard:
+          answer = agent.guard.summary(answer)
+          session.final_message = answer
+      return answer
     finally:
       if os.environ.get("PLE_METRICS") == "1":
+        if agent.general:
+          agent.general.emit(True)
+        print("PLE_DURATION", json.dumps(dict(wall=time.monotonic()-start,
+              tool_seconds=agent.tool_seconds)), file=sys.stderr, flush=True)
+        print("PLE_TIMES", json.dumps(agent.timings), file=sys.stderr, flush=True)
         print("PLE_COUNTS", json.dumps(agent.policy.metrics()), file=sys.stderr, flush=True)
   except taskbridge.Cancelled:
     raise

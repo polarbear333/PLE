@@ -1,0 +1,10 @@
+rank = -1000*lost + p
+bind = conflicts
+search = missing
+solve = 1-candidate
+check = stale
+checkpoint = progress
+restore = regressed
+repair = failed
+optimize = feasible*(left>4)*(attempts<3)
+finish = 1

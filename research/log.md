@@ -277,3 +277,229 @@ passed 60 test methods, the six controls and the four prior replay digests
 reserved). The kit validated local off/on snapshots differing only in
 `submission.yaml` and a separate sponsored-model preview. None of these
 three previews generated a task score.
+
+## Iteration 05 · 2026-12-30 UTC
+
+**Runtime observations.** On 200 sealed synthetic archives with G2, 67 had no
+eligible candidate. The learned ranker changed 21 choices, improved mean regret
+by 1.36 points and introduced one independently unsafe selection. Total unsafe
+choices stayed at ten. In a separate recovery test, the provisional arm withheld
+31 fewer designs and ended with 14 fewer feasible designs over 300 trajectories.
+The local Qwen4 kit smoke and MCP checks passed on the frozen original harness.
+
+**Development decision.** Preserve P0 and the serving controls. The new ranker
+failed the case-level protection screen. The recovery result needs a separate
+experiment on the cost of repeated checkpoints. Before ranking, test a bounded
+recheck when a major reference value is unresolved. Require independent outcomes
+on new families. Keep the sealed counterexample in the regression suite.
+See [results and limits](iteration-05-results.md).
+
+**Serving observation.** The initial retry stopped before model inference when
+the standalone snapshot lacked a Git author. The next launch reused the private
+lab identity only in that process. The kit accepted the entry and both smoke
+tasks. One request exceeded the available Qwen4 context and a smaller request
+followed. These events occurred before a completed score. Neither establishes
+the cause of the earlier interruption. Do not modify an active matched arm.
+
+## Iteration 06 · 2026-12-31 UTC
+
+**Observations.** The first measured Qwen4 wind baseline earned 14.44%.
+One deliverable parsed. Fifteen unregistered items and six failed checks
+recurred in every scenario. Heat remained unmeasured after interruption.
+The separately labeled heat baseline entered the original serving loop.
+The initial verification pair is incomplete.
+
+**Controlled experiments.** The synthetic audit reproduced 1,000 original
+G2 decisions and 900 recovery traces. V4 improved safe feasibility in both
+fresh transfer families and introduced three new unsafe outcomes on two
+seeds. A follow-up with two more families removed eight unsafe outcomes but
+lost 15 net safe feasible designs. Four synthetic studies reproduced exactly.
+All 93 tests passed after restoring two missing fixtures in the private lab.
+The 38 protected synthetic replay rows were unchanged.
+
+**Decision.** Retain the frozen serving controls and the original ranking.
+Measure paired changes before assigning causes to wind losses. Preserve the
+two stale-reference cases as regression tests. See the
+[interim report](iteration-06-results.md) and [runbook](iteration-06-runbook.md).
+
+**Follow-up observation.** Of 132 observations credited in both historical
+adapter trials, the Qwen4 baseline retained 79, lacked registration on 35
+and failed 18. A separate source index located 13 possible omissions on a
+read-only replay of the captured package. Eleven appeared in both prior
+packages. Revision confidence was insufficient for all 13.
+
+**Decision.** Keep this optional candidate out of the active experiment.
+On mixed synthetic layouts it treated decimal quantities as clauses and on
+split layouts it missed every applicable lead when both boundaries were
+required. The exposure screen supports preserving source locations for
+review, with no automatic registration or score claim. See the
+[wind diagnosis](iteration-06-wind-results.md).
+
+**Heat baseline observation.** The retry completed at 22.86%. The previous
+attempt remains unmeasured. The kit withheld four otherwise passing
+observations for two register omissions. Twenty other checks failed. The
+two scored annual totals agreed with independently summed delivered power
+tables within 0.001%, yet exceeded the evaluator recomputations by 8.24%
+and 12.73%. See the [heat diagnosis](iteration-06-heat-results.md).
+
+**Decision.** Continue the registered comparison without changing its
+controls. A server handoff initially detected a busy listener. After
+confirming it had cleared and no verification run had begun, supervision
+resumed with a bounded wait for shutdown. The wind verification arm passed
+preflight. Do not infer engineering validity from a consistent annual sum.
+
+**Wind verification observation.** Two host standby intervals interrupted
+inference. Basalt reloaded the engine twice. After reconnection a successful
+completion was observed on the original running trial. Keep its label and
+qualify its eventual result. No control or operating-system settings changed.
+
+## Iteration 06 · 2027-01-01 UTC
+
+**Observation.** Verification wind ended with an internal model service error
+after a successful script write. The kit measured 0% and rejected an empty
+package. The baseline had a bad request marker and a valid captured file.
+Both were labeled completed at protocol level. Standby and worker loss
+confound the difference. Heat verification did not reach preflight because
+the discrete GPU was unavailable.
+
+**Decision.** Retain the measured zero in descriptive results. Do not claim
+an effect of verification or normal execution. Require a separate serving
+log check for promotion. Use an independently revalidated candidate on
+model failure only where a trusted delivery path already exists.
+
+**Offline evidence.** Preserving two old tool observations with a smaller
+retry retained a synthetic source marker on 10/10 diagnostic envelopes. It
+also clipped 10/10 long answers at the original ceiling. Keep this optional
+experiment off. In the narrow strict binder, an endpoint interruption used
+to bypass final revalidation. Returning to the trusted final phase recovered
+five deliveries on 12 scripted cases with no invalid output. All 124 tests
+passed and 38 protected rows matched. See the
+[delivery report](iteration-06-delivery-results.md).
+
+**Image check.** All 12 outage fixtures reproduced in a freshly built
+restricted serving image. The four isolated scientific-worker fixtures
+also passed. Only synthetic scripts were mounted. The initial read
+permission error concerned a fixture mount and was fixed using separate
+readable copies inside a private directory.
+
+**Heat follow-up observation.** Across three captured workbooks, 180
+weather-duration points aligned and the demand profiles differed. All
+540 temperature rows reconciled within the study tolerance. The same
+14 nominal crossings account for at most 4.303% of declared energy.
+The external differences require reductions of 7.609% and 11.291%.
+
+**Decision.** Reject an explanation confined to the high-load periods
+or to fan power under fixed conditions elsewhere. Use independently
+sourced inputs at a representative high-contribution operating point
+to test the larger model. Keep the nominal crossings separate from
+demonstrated violations. The [audit](iteration-06-heat-results.md)
+reproduced, all 131 tests passed and 38 protected controls matched.
+
+**Operating-point observation.** None of the three saved workbooks
+could explain either independent annual discrepancy through only three
+power rows, even at zero replacement power. No separate authoritative
+performance table was established from the captured package. One
+independent synthetic reading found two of six planted defects with
+either priority. Neither rule covered both peak and ordinary errors.
+
+**Decision.** Check a shared calculation against independent source
+evidence before propagating a change. Keep peak and annual objectives
+separate. The point study used no live task data for policy selection.
+The updated suite passed 137 tests and reproduced 38 protected rows.
+
+**Heat verification start.** The RTX 5080 became available again. The
+guarded launcher passed both function-call checks and started the original
+heat verification task at 01:11 UTC January 1. The heat entry matched
+the wind verification snapshot and differed from the heat baseline only
+in submission configuration. The trial runs independently of the offline
+candidate. No inference setting changed.
+
+**Repeated shell observations.** The registered offline test found 21
+repeated result bytes out of 317,289 on the wind baseline and 173,978 out
+of 2,098,555 on heat. Neither met the 10% threshold. Both matching wind
+requests returned changed results. One changed from failure to success.
+Neither ZIP digest appeared in a successful shell result. Keep the time
+to first recoverable version unknown and reject unqualified reuse of shell
+outputs. All 142 tests and 38 protected replay rows passed.
+
+**User-imposed stop, January 1.** The ten-minute stop request superseded
+the remaining run time on `i04-q4-verify-r1h`. Local Qwen4 inference ended
+at 01:54:38 UTC after a complete response. The evaluator and its capture
+remained running through normal retry handling. Keep the resulting kit
+record and any measured score, but exclude this shortened attempt from
+throughput projections, promotion and equal-budget comparisons. Do not
+start another trial.
+
+**Heat verification close.** The kit measured 0% after 2,768 agent
+seconds, with zero graded items and zero captured files. The public paper
+reward agrees. The interrupted server generated an error marker and the
+empty export failed validation. All 214 recorded requests were shell
+calls. Eight returned nonzero status. No repeat had identical arguments.
+The supervisor stopped at 01:59:27 UTC. No trial containers or Basalt
+processes remained. Report the 22.8571% baseline separately. No causal
+or efficiency claim and no policy promotion. The reporting change passed
+142 offline tests and all 38 protected replay rows.
+
+## 2027-01-02 UTC · 7B and 7C subscription development screen
+
+The research question, comparisons, predictions and rejection rules are in
+iteration-07-subscription.md. The prior local runs remain separate. No change
+to the default harness, no new task score and no promotion at registration.
+The only live route for this block is the user's approved ChatGPT plan.
+Require the user to verify app credit protection and consent before qualification.
+
+The pinned development kit validated ten variants. Synthetic kit integration
+exercised the container, HTTP model route, file writing and MCP. Both task
+images accepted a readable sample ZIP, identified a missing DXF, and rejected
+a corrupt PDF. Offline capture audits distinguished a valid ZIP from an
+incomplete one. All 38 protected synthetic rows matched. WSL ran 230 tests with
+seven platform skips. Windows passed 27 host tests including those seven.
+The first browser attempt stopped before login because both form pages hid
+their origin. An isolated Edge test reproduced that failure, then submitted
+both forms successfully with a same-origin referrer policy. OAuth callback
+pages keep their no-referrer policy. No credentials or raw traces in this log.
+
+The additional browser recovery test brought the final count to 231 cases.
+WSL passed 224 with seven platform skips. Windows passed 28 including those
+seven. The Windows supervisor rehearsal covered a complete queue, quota loss
+and mismatched usage. Full synthetic archive rehearsals in the two offline
+task images restored a missing drawing in each package at exactly 540 seconds
+remaining with simulated 4,096-token replies. All seven other Heat members
+and all four other Wind members survived byte for byte.
+
+## 2027-01-02 UTC · Windows qualification launch repair
+
+The first live launch paused on a local PermissionError before a model request
+was recorded. Holding either offline monitor file open reproduced Windows
+error 5 at the same point in simulated qualification. The original log did
+not identify which process held a file. The host now serves the latest
+redacted data from memory. It retries only offline exports after a file lock.
+With both files held open, qualification completed two simulated calls, live
+data stayed current and the saved copy recovered after unlock. The updated
+launcher can open interactive sign-in and detects an existing server.
+WSL passed 225 tests with eight platform skips. All eight passed in the 30
+Windows tests. All 38 protected synthetic rows reproduced. No task scores
+were generated by these checks.
+
+## 2027-01-02 UTC · Subscription qualification passed
+
+Four earlier attempts reached HTTP 200 and stopped at the media-type check.
+No usage was recorded for those attempts. The full cost is unknown. A fresh
+live request showed an SSE stream with no Content-Type header. The new reader
+checks for a complete Responses event before releasing any output, rejects
+HTML and incomplete streams and retains the session for manual recovery on
+a qualification format error. There is no automatic model request retry.
+
+GPT-6.3 Astra completed the two-turn synthetic tool round trip at 01:37:43 UTC.
+The provider reported 125 input tokens, zero cached and 20 output tokens.
+Client wait totaled 7.063 seconds. The model ID matched on both calls. The
+kit validated ten configurations and started the Wind Basic preflight.
+No task score follows from this result. WSL passed 231 tests with eight
+platform skips. All eight passed among the 36 Windows cases. The replay
+matched all 38 protected synthetic rows.
+
+Wind Basic passed the live connectivity, file-writing and MCP checks, then
+entered the public task at 01:39 UTC. The first five task requests reported
+57,423 input and 632 output tokens. These exclude eight setup requests across
+qualification and kit checks. Interim telemetry only. The agent logs are
+collected at teardown and the score remains unknown until the kit grades it.
