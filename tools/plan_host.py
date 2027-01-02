@@ -2,6 +2,7 @@
 import argparse
 import datetime as dt
 import html
+import hashlib
 import http.client
 import json
 import os
@@ -71,10 +72,12 @@ def qualify(call,model):
 
 
 class Host:
-    def __init__(self,folder,staged,tests):
+    def __init__(self,folder,staged,tests,context_study=False,identity=None):
         self.folder=Path(folder)
         self.staged=staged
-        self.session=PlanSession(self.folder/"identity")
+        self.session=PlanSession(identity or self.folder/"identity")
+        self.context_study=context_study
+        self.prefix=None
         self.lock=threading.RLock()
         self.key=secrets.token_urlsafe(32)
         self.stop=threading.Event()
@@ -94,7 +97,7 @@ class Host:
         self.state=dict(phase="Awaiting sign-in",model=None,access="Not connected",
             billing="Inference locked",events=[],tests=tests,runs=[
                 dict(task=t,arm=a,id=a.lower()+"-"+t.lower(),status="conditional" if a=="Register" else "queued")
-                for a in ARMS for t in TASKS])
+                for a in (("Basic","Paged") if context_study else ARMS) for t in TASKS])
         self.update("Offline preparation complete. Connect ChatGPT and confirm included usage before live qualification.")
 
     def update(self,message=None,**fields):
@@ -234,6 +237,8 @@ class Host:
         body=convert("/v1/responses",body,model)
         begin=time.monotonic()
         row=self.current if self.part=="trial" else self.setup
+        if self.part=="trial":
+            self.observe_prefix(body,row)
         row["requests"]=row.get("requests",0)+1
         self.session.transport=None
         try:
@@ -261,6 +266,20 @@ class Host:
                 self.state["events"].append(dict(at=now(),message="Model transport · "+info))
             self.update()
 
+    def observe_prefix(self,body,row):
+        """Compare client-side prefixes without keeping their text or exporting hashes."""
+        items=body["input"]
+        def digest(value):
+            return hashlib.sha256(json.dumps(value,separators=(",",":")).encode()).digest()
+        header=digest([{k:v for k,v in body.items() if k!="input"},items[0]])
+        if self.prefix:
+            prev,length,history=self.prefix
+            row["prefix_checks"]=row.get("prefix_checks",0)+1
+            row["header_changes"]=row.get("header_changes",0)+int(header!=prev)
+            exact=header==prev and len(items)>=length and digest(items[:length])==history
+            row["prefix_matches"]=row.get("prefix_matches",0)+int(exact)
+        self.prefix=(header,len(items),digest(items))
+
     def run(self):
         if self.qualification_attempt:
             self.state["events"].append(dict(at=now(),message=
@@ -280,6 +299,8 @@ class Host:
         stamp="sub-"+dt.datetime.now(dt.timezone.utc).strftime("%y%m%d-%H%M%S")
         cmd=["wsl.exe","--cd",self.staged,"--exec","./.venv/bin/python","-B","-m",
              "tools.plan_lab",self.state["model"],stamp,"--run"]
+        if self.context_study:
+            cmd.append("--context-study")
         with (self.folder/(stamp+".log")).open("xb") as diag:
             proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=diag,
                                   creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
@@ -292,11 +313,17 @@ class Host:
                     if kind=="request":
                         self.part=event["part"]
                         response=self.invoke(event["payload"])
-                        proc.stdin.write(json.dumps(dict(response=response)).encode()+b"\n")
-                        proc.stdin.flush()
+                        try:
+                            proc.stdin.write(json.dumps(dict(response=response)).encode()+b"\n")
+                            proc.stdin.flush()
+                        except OSError as exc:
+                            raise Halt(f"Worker pipe failed after a response (code {exc.errno}). Check the private kit record") from None
                     elif kind=="prepared":
-                        self.update("Kit validated all ten configurations.",phase="Ready")
+                        if event["count"]!=len(self.state["runs"]):
+                            raise Halt("Worker configuration count mismatch")
+                        self.update(f"Kit validated {event['count']} configurations.",phase="Ready")
                     elif kind=="start":
+                        self.prefix=None
                         self.current=next(r for r in self.state["runs"] if r["arm"]==event["arm"] and r["task"]==event["task"])
                         self.current.update(id=event["label"],status="running",model=self.actual)
                         self.update(event["task"]+" · "+event["arm"],phase="Preparing")
@@ -331,7 +358,8 @@ class Host:
                         proc.stdin.flush()
                     except OSError:
                         pass
-                    proc.stdin.close()
+                    try: proc.stdin.close()
+                    except OSError: pass
                     try: proc.wait(timeout=35)
                     except subprocess.TimeoutExpired: proc.terminate()
 
@@ -341,6 +369,8 @@ def access_page(host):
     phase=e(host.state["phase"])
     notice=e(host.state["message"])
     forms=""
+    plan=("Four development trials compare Basic and paged output on Wind and Heat."
+          if host.context_study else "Eight development trials run first. Two workbook trials depend on clean controls.")
     token='<input type="hidden" name="form" value="'+host.key+'">'
     if not host.busy and not host.started and not host.connected:
         forms=f"""<h2>Connect the PLE Lab app</h2>
@@ -376,7 +406,7 @@ button{{cursor:pointer;border:0;background:#006859;color:white;font-weight:600}}
 aside{{background:#e3f2ec;padding:16px;border-radius:10px;margin-bottom:24px}}p{{margin:10px 0 17px}}
 </style><main><a href="/">← Wind &amp; Heat monitor</a><h1>PLE Lab · Plan access</h1><article><aside><b>{phase}</b><br>{notice}</aside>{forms}
 <hr><p><b>What will run</b></p>
-<p>One synthetic tool check followed by eight development trials. Two workbook trials depend on clean controls. The six-hour maximum applies to each task. The queue pauses on quota errors. There is no paid or local fallback.</p>
+<p>One synthetic tool check runs first. {plan} The six-hour maximum applies to each task. The queue pauses on quota errors. There is no paid or local fallback.</p>
 <small>Authorization stays in memory in this Windows process. Disconnect before closing the app. Local history contains anonymous run summaries and the registration details needed to reconnect.</small></article></main></html>""".encode()
 
 
@@ -441,6 +471,8 @@ def main():
     parser.add_argument("--report",required=True,type=Path)
     parser.add_argument("--port",default=8769,type=int)
     parser.add_argument("--connect",action="store_true",help="Open the interactive account chooser on startup")
+    parser.add_argument("--context-study",action="store_true")
+    parser.add_argument("--identity",type=Path)
     args=parser.parse_args()
     folder=Path(os.environ["LOCALAPPDATA"])/"PLE-I7"/Path(args.staged).name
     tests=json.loads(args.report.read_text(encoding="utf8"))
@@ -448,7 +480,7 @@ def main():
         raise RuntimeError("Review offline checks first")
     with ThreadingHTTPServer(("127.0.0.1",args.port),Handler) as server:
         server.authority=f"127.0.0.1:{server.server_port}"
-        server.app=Host(folder,args.staged,tests)
+        server.app=Host(folder,args.staged,tests,args.context_study,args.identity)
         try:
             if args.connect:
                 server.app.submit(dict(action="connect"))

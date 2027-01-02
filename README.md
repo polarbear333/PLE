@@ -6,7 +6,15 @@
 
 A Codex workspace for developing a portable engineering agent. Codex and GPT-6.3 Astra write and test code in the outer loop. The submission itself runs one model through the competition WebSocket protocol. You can keep the same code when selecting Gemini 4 Argon or Claude Opus 5.5.
 
-**Start here.** Open the extracted PLE-Lab folder in Codex. Read the two notebooks offline or run the toy controls immediately. No API key is needed for this first step. This is a starter with no PLE score of its own.
+**Start here.** The [Iteration 7 lab guide](tools/LAB.md) covers the Windows launcher, subscription and Basalt experiments, offline monitor, and exact output paging. These are development tools. The entry still uses the single injected model.
+
+From PowerShell in this checkout with the pinned WSL lab installed, run the following command to open the four-trial context study.
+
+~~~powershell
+.\Start-PLE-Lab.ps1 -ContextStudy -Connect
+~~~
+
+Omit -ContextStudy for the original 7B/7C queue. Sign-in and starting inference are separate actions. The notebook and synthetic controls below work without a model key.
 
 ## 1   First session on Windows
 

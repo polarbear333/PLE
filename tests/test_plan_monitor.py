@@ -110,7 +110,7 @@ class Snapshot(unittest.TestCase):
         script = re.search(r"<script>\s*(.*?)</script>", monitor._PAGE, re.S)[1]
         state = monitor.public_state({
             "phase": "Ready", "updated": "2027-01-01T12:00:00Z",
-            "runs": [run("Basic", score=0, requests=2, silent_eligible=1, silent_failures=1),
+            "runs": [run("Basic", score=0, requests=2, inputs=800, cached=120, silent_eligible=1, silent_failures=1),
                      run("Verify", score=0.15, requests=5),
                      run("Guard", task="Heat", status="queued", score=None)],
             "tests": [{"name": "Limit", "status": "passed"}],
@@ -141,6 +141,8 @@ assert.equal(dom.trials.children[0].children[3].textContent,'0.00%');
 assert.equal(dom.trials.children[1].children[4].textContent,'+15.00 pp');
 assert.equal(dom.guard.children.at(-1).children[1].textContent,'100.00% (1 / 1)');
 assert.equal(dom.nTests.textContent,'1 of 1 passed');
+assert.equal(dom.inputs.children[0].children[2].textContent,'800');
+assert.equal(dom.uncached.children[0].children[2].textContent,'680');
 dom.scope.onclick({target:{tagName:'BUTTON',textContent:'Heat'}});
 assert.equal(dom.trials.children.length,1);
 assert.equal(dom.trials.children[0].children[3].textContent,'—');

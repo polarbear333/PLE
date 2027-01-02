@@ -15,11 +15,12 @@ import tempfile
 import time
 
 _TASKS = ("Wind", "Heat")
-_CONTROL = {"Basic": None, "Verify": "Basic", "Controller": "Basic",
+_CONTROL = {"Basic": None, "Verify": "Basic", "Controller": "Basic", "Paged":"Basic",
             "Guard": "Controller", "Register": "Verify"}
 _STATUS = {"queued", "running", "blocked", "conditional", "complete",
            "interrupted", "excluded", "paused", "failed", "cancelled", "skipped"}
 _COUNTS = """inputs outputs cached requests tools checks repairs rejected peak_input decisions cues cuts summaries
+             prefix_checks prefix_matches header_changes paged recalls omitted_chars recall_chars bypassed
              repair_steps repair_tokens constraints_met constraints_checked retries rechecked
              confirmed_defects false_alarms lost_files unresolved changes_fixed
              changes_new silent_eligible silent_failures""".split()
@@ -248,9 +249,13 @@ td button{padding:2px 3px;color:var(--ink);text-align:left}.tag{display:inline-b
     <table><thead><tr><th>Task</th><th>Harness</th><th>Status</th><th>Score</th><th>Change</th><th>Wall time</th><th>Requests</th><th>Tools</th><th>Artifact</th></tr></thead><tbody id="trials"></tbody></table>
   </div>
   <p id="noRuns" class="empty" hidden>No trials in this selection.</p>
-  <p class="sub">Changes in percentage points use complete matched runs only. Verify and Controller compare with Basic, Guard with Controller, and Register with Verify.</p>
+  <p class="sub">Changes in percentage points use complete matched runs only. Verify, Controller and Paged compare with Basic, Guard with Controller, and Register with Verify.</p>
   <div id="detail" class="detail" hidden></div>
 </section>
+<div class="grid">
+  <section class="panel"><h2>Input tokens</h2><p class="sub">Total input across all task requests, including the cached subset.</p><div class="charts" id="inputs"></div></section>
+  <section class="panel"><h2>Uncached input</h2><p class="sub">Input less reported cache hits. Client prefix matches do not guarantee reuse.</p><div class="charts" id="uncached"></div></section>
+</div>
 <div class="grid">
   <section class="panel"><h2>Model requests</h2><p class="sub">Reported requests per trial, including retries when measured.</p><div class="charts" id="calls"></div></section>
   <section class="panel">
@@ -292,14 +297,14 @@ function card(title,value,desc){const c=el('div','','kpi');c.append(el('div',tit
 function fraction(a,b){return yes(a)&&yes(b)?count(a)+' / '+count(b):dash}
 function topState(s){
  const running=s.runs.find(r=>r.status==='running'),active=s.runs.filter(r=>r.status!=='conditional');
- set('phase',s.phase||'Awaiting a status update');set('message',s.message||'');set('focus',running?running.task+' · '+label(running):'Subscription');
+ set('phase',s.phase||'Awaiting a status update');set('message',s.message||'');set('focus',running?running.task+' · '+label(running):s.access==='Local Basalt'?'Local Basalt':'Subscription');
  set('updated',s.updated?'Record updated '+stamp(s.updated):'No timestamp');
  facts($('meta'),[['Access',s.access||'Unconfirmed'],['Model',s.model_identity||s.model||'Unselected'],['Billing',s.billing||'Unconfirmed']]);
  const measuredTimes=s.runs.filter(x=>x.status==='complete'&&x.matched&&yes(x.wall_s));
  const pending=s.runs.filter(x=>['running','queued'].includes(x.status));
  const mean=xs=>xs.reduce((t,x)=>t+x.wall_s,0)/xs.length;
  const predicts=x=>{const same=measuredTimes.filter(t=>t.task===x.task);return Math.max(0,mean(same.length?same:measuredTimes)-(x.wall_s||0))};
- set('forecast',measuredTimes.length?'Estimated task time remaining · '+duration(pending.reduce((n,x)=>n+predicts(x),0))+' for '+pending.length+' active or queued trials. Based on '+measuredTimes.length+' comparable runs, using per-task means when available. Setup, grading and pauses excluded.':'Estimates begin after the first complete subscription trial. Each task has a six-hour limit.');
+ set('forecast',measuredTimes.length?'Estimated task time remaining · '+duration(pending.reduce((n,x)=>n+predicts(x),0))+' for '+pending.length+' active or queued trials. Based on '+measuredTimes.length+' comparable runs, using per-task means when available. Setup, grading and pauses excluded.':'Estimates begin after the first complete trial. Each task has a six-hour limit.');
  const prep=s.setup||{};
  set('setup',yes(prep.requests)?'Outside task totals · qualification and kit checks · '+count(prep.requests)+' requests · '+count(prep.inputs)+' input tokens · '+count(prep.outputs)+' output tokens · '+duration(prep.client_s)+' client time':'Qualification and kit checks are counted separately from task runs.');
  const done=active.filter(r=>r.status==='complete').length;
@@ -339,9 +344,14 @@ function table(rows){
  const r=current,line=el('div','','row');line.append(el('b',r.task+' / '+label(r)),el('small',r.id||'No run ID'));
  const m=el('dl','','facts');facts(m,[['Input tokens',count(r.inputs)],['Cached subset',count(r.cached)],['Output tokens',count(r.outputs)],['Retries',count(r.retries)],['Client time',duration(r.client_s)],['Model time',duration(r.model_s)],['First complete ZIP',duration(r.first_complete_s)],['First verified result',duration(r.first_verified_s)],['Checks',count(r.checks)],['Repair attempts',count(r.repairs)],['Repair time',duration(r.repair_s)],['Actions to repair',count(r.repair_steps)]]);
  detail.append(line,m);
+ const tokens=el('dl','','facts');
+ const known=yes(r.inputs)&&yes(r.cached);
+ facts(tokens,[['Uncached input',known?count(r.inputs-r.cached):dash],['Cache reuse',known&&r.inputs?score(r.cached/r.inputs):dash],['Mean input / request',yes(r.inputs)&&r.requests?count(Math.round(r.inputs/r.requests)):dash],['Unchanged request prefixes',fraction(r.prefix_matches,r.prefix_checks)]]);
+ detail.append(tokens);
  const more=el('details'),audit=el('dl','','facts');more.open=Boolean(open);
  facts(audit,[['Confirmed defects',count(r.confirmed_defects)],['Rechecks',count(r.rechecked)],['Rejected',count(r.rejected)],['Unresolved',count(r.unresolved)],['Fixed issues',count(r.changes_fixed)],['New issues',count(r.changes_new)],['Constraints met',fraction(r.constraints_met,r.constraints_checked)],['Silent failures',fraction(r.silent_failures,r.silent_eligible)]]);
  more.append(el('summary','Additional evidence'),audit);detail.append(more);
+ const paging=el('dl','','facts');facts(paging,[['Header changes',count(r.header_changes)],['Outputs paged',count(r.paged)],['Page reads',count(r.recalls)],['Preview chars omitted',count(r.omitted_chars)],['Readback chars',count(r.recall_chars)],['Buffer bypasses',count(r.bypassed)]]);more.append(paging);
  const context=el('dl','','facts');facts(context,[['Peak input tokens',count(r.peak_input)],['Results shortened',count(r.cuts)],['Summaries',count(r.summaries)],['Review decisions',count(r.decisions)],['Review prompts',count(r.cues)]]);more.append(context);
  if(r.delivery)detail.append(el('p','Final capture readback · '+r.delivery+(r.observed_at_close?' · First seen complete at close. Earlier time unknown.':'')+' Structural checks do not establish engineering accuracy.','sub'));
  if(r.repair_result)detail.append(el('p','Repair · '+r.repair_result+' · '+count(r.repair_tokens)+' output tokens','sub'));
@@ -359,6 +369,9 @@ function bars(id,rows,k,format,missing){
  node.append(el('small',group.length+' of '+rows.length+' trials reporting'));
 }
 function charts(rows){
+ bars('inputs',rows,'inputs',count,'Waiting for input usage.');
+ const usage=rows.map(r=>({...r,uncached:yes(r.inputs)&&yes(r.cached)?r.inputs-r.cached:null}));
+ bars('uncached',usage,'uncached',count,'Waiting for input and cache counts.');
  bars('calls',rows,'requests',count,'Request counts appear after the first recorded call.');
  const [key,note,missing]={
   Wall:['wall_s','Elapsed trial time, including tool work.','No trial has reported elapsed time.'],

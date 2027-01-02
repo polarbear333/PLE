@@ -84,3 +84,24 @@ check an ambiguous instruction and a stream that ends before reporting usage.
 Predict fewer false passes from evidence-linked checks. Reject if any valid
 package is damaged, any uncertain edit is executed or a limit is exceeded.
 Compare the same frozen controller schedule with and without this guard.
+
+## Iteration 7 • Isolate repeated tool output
+
+Hypothesis before implementation. The cost of an early large tool result
+comes mainly from sending it again on later requests. A successful long
+result can be previewed once while preserving the exact text in a task-local
+buffer for bounded retrieval. Compare against the original transcript by
+turn, including recall cost. Keep all failed commands visible.
+
+| Alternative | Distinguishing observation | Rejection rule |
+|---|---|---|
+| Preview and page | A vital revision appears only in the middle | Any stored character cannot be recovered |
+| Compact earlier | Most old results are small | Lost evidence or higher uncached cost |
+| Stabilize the prefix | Identical inputs, low reuse | No improvement on matched requests |
+| Aggregate in the task container | Many files have the same schema | A unit or disagreement disappears |
+| Split the model work | Independent evidence partitions | Duplicated context or missed cross-file conflicts |
+
+Only test paging in the candidate. Freeze the existing screen separately.
+Reject a change that drops protected checks or loses usable files. Require
+matched tasks, measured net usage and the existing promotion gates before
+adoption. Synthetic savings measure transcript volume, never a PLE grade.

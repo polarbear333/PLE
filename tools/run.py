@@ -17,18 +17,20 @@ FILES = ('serve.py','taskbridge.py','harness.py','workbook.py','LICENSE','NOTICE
          'submission.yaml','.gitignore','.gitattributes')
 STRICT_FILES = ('guard.py','decision.py','controller.policy','recovery.py','strict.py','compute.py','worker.py')
 
-def plan_snapshot(model, arm, dst):
+def plan_snapshot(model, arm, dst, *, context_study=False):
     """Private, no-export development profile. No credential or live endpoint in the snapshot."""
     if not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,95}', model):
         raise ValueError('Invalid model identifier')
-    if arm not in ('Basic','Verify','Controller','Guard','Register'):
+    arms=('Basic','Paged') if context_study else ('Basic','Verify','Controller','Guard','Register')
+    if arm not in arms:
         raise ValueError('Unknown development arm')
     policy='verify' if arm in ('Verify','Register') else 'base'
     enabled=arm in ('Controller','Guard')
     # Reuse the private lab packaging allowlist. Never send the temporary
     # template to the evaluator. All five arms contain the same Python files.
     digest=snapshot('qwen4',policy,dst,metrics=True,register=arm=='Register',
-                    controller='on' if enabled else 'off')
+                    controller='on' if enabled else 'off',
+                    output_pages=('on' if arm=='Paged' else 'off') if context_study else None)
     for name in ('guard_repair.py','parcel.py','plan_response.py'):
         shutil.copyfile(SOURCE/name,dst/name)
         digest[name]=hashlib.sha256((dst/name).read_bytes()).hexdigest()
@@ -44,7 +46,10 @@ def plan_snapshot(model, arm, dst):
 
 def snapshot(model, policy, dst, *, register=False, metrics=False, strict=False, context_fit=None,
              recovery='provisional', feedback='original', backend='E1', source_index=None,
-             delivery_review=None, controller=None):
+             delivery_review=None, controller=None, output_pages=None):
+    if output_pages is not None and (output_pages not in ('off','on') or model!='qwen4'
+            or policy!='base' or strict or register or controller!='off' or not metrics):
+        raise ValueError('Paging requires an isolated, instrumented Basic control')
     if controller is not None and (controller not in ('on','off') or model!='qwen4' or strict
             or source_index is not None or delivery_review is not None or context_fit is not None
             or feedback!='original' or policy not in ('base','verify')
@@ -72,6 +77,8 @@ def snapshot(model, policy, dst, *, register=False, metrics=False, strict=False,
         files += ('delivery_review.py',)
     if controller is not None:
         files += ('general.py','observations.py','decision.py','controller.policy','delivery_review.py')
+    if output_pages is not None:
+        files += ('output_pages.py',)
     for name in files:
         shutil.copyfile(SOURCE / name, dst / name)
     path = dst / 'submission.yaml'
@@ -89,6 +96,8 @@ def snapshot(model, policy, dst, *, register=False, metrics=False, strict=False,
         text = text.rstrip() + '\n  PLE_REGISTER: "1"\n'
     if metrics:
         text = text.rstrip() + '\n  PLE_METRICS: "1"\n'
+    if output_pages is not None:
+        text = text.rstrip() + f'\n  PLE_OUTPUT_PAGES: "{int(output_pages=="on")}"\n'
     if delivery_review is not None:
         text = text.rstrip() + f'\n  PLE_DELIVERY_REVIEW: "{int(delivery_review=="on")}"\n'
     if context_fit is not None:
@@ -126,6 +135,7 @@ def main():
     p.add_argument('--delivery-review',choices=('off','on'),help='development only, one early ZIP reminder')
     p.add_argument('--strict',action='store_true',help='development only, requires a supported fixed verifier')
     p.add_argument('--controller', choices=('off','on'),help='local general controller vs matched control')
+    p.add_argument('--output-pages',choices=('off','on'),help='matched Qwen4 Basic paging experiment')
     p.add_argument('--recovery',choices=('forward','verified','provisional'),default='provisional')
     p.add_argument('--backend',choices=('E1','E2','E3'),default='E1')
     p.add_argument('--feedback',choices=('original','priority','group','combined'),default='original')
@@ -138,6 +148,11 @@ def main():
     opt.add_argument('--prepare',action='store_true', help='write a local git snapshot without running the kit')
     opt.add_argument('--execute',action='store_true', help='run the kit, which may incur API charges')
     a = p.parse_args()
+    if a.output_pages is not None:
+        if a.final or a.export or a.controller not in (None,'off') or a.model!='qwen4' or a.policy!='base':
+            p.error('Paging is only for the development Qwen4 Basic comparison')
+        a.controller='off'
+        a.metrics=True
     if a.controller and (a.final or a.export or a.model!='qwen4' or a.strict
                          or a.policy not in ('base','verify') or a.delivery_review or a.context_fit
                          or a.source_index or a.feedback!='original' or (a.controller=='on' and a.policy!='base')):
@@ -200,7 +215,8 @@ def main():
         subprocess.run(['docker','info'],stdout=subprocess.DEVNULL,check=True)
     digest=snapshot(a.model,a.policy,dst,register=a.register,metrics=a.metrics,strict=a.strict,
                     feedback=a.feedback,recovery=a.recovery,backend=a.backend,source_index=a.source_index,
-                    context_fit=a.context_fit,delivery_review=a.delivery_review,controller=a.controller)
+                    context_fit=a.context_fit,delivery_review=a.delivery_review,controller=a.controller,
+                    output_pages=a.output_pages)
     def git(*args):
         return subprocess.check_output(['git','-C',str(dst),*args],text=True).strip()
     git('init','-q')
@@ -214,7 +230,7 @@ def main():
     cfg.parent.mkdir(exist_ok=True)
     metadata={'label':a.label,'policy':a.policy,'register':a.register,'model_api':MODELS[a.model],
               'strict':a.strict,'feedback':a.feedback,'source_index':a.source_index,'context_fit':a.context_fit,
-              'delivery_review':a.delivery_review,'controller':a.controller,
+              'delivery_review':a.delivery_review,'controller':a.controller,'output_pages':a.output_pages,
               'recovery':a.recovery if a.strict else None,'backend':a.backend if a.strict else None,
               'tasks':a.tasks,'final':a.final,'export':a.export or a.final,'metrics':a.metrics,
               'limits':{'trials':1, 'attempts':1 if a.model=='qwen4' else 'kit-default', 'timeout':'kit-default'},

@@ -19,6 +19,21 @@ from plan_response import payload, InvalidTurn
 MODEL="offline-fixture"
 
 
+class ClientPrefix(unittest.TestCase):
+    def test_metrics_do_not_record_content(self):
+        with tempfile.TemporaryDirectory() as folder:
+            app=host.Host(Path(folder),"/unused",[],context_study=True)
+            row=app.state["runs"][0]
+            for header,items in (("a",["first"]), ("a",["first","second"]),
+                                 ("a",["first","changed"]), ("b",["first","changed","third"])):
+                app.observe_prefix(dict(tools=[header],input=items),row)
+            self.assertEqual(row["prefix_checks"],3)
+            self.assertEqual(row["header_changes"],1)
+            self.assertEqual(row["prefix_matches"],1)
+            self.assertNotIn("second",json.dumps(app.state))
+            self.assertNotIn("changed",repr(app.prefix))
+
+
 def fixture_http(body,media=None,encoding=None):
     """Real stdlib header processing on a local in-memory HTTP response."""
     head=b"HTTP/1.1 200 OK\r\n"

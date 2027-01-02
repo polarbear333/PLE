@@ -7,3 +7,7 @@
 ple/
 runs/
 experiments/
+ple-registrations.json
+api-key.txt
+work/plan-host/
+work/ple-plan-lab-*/

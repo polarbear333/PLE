@@ -25,6 +25,7 @@ KIT="40357c967e22240509792623c54ffd4a61e044d3"
 DATA="a10b6d1b56534e2b029615b9df903e13d0a20ad7"
 TASKS=dict(Wind="wind-diaphragm-shear",Heat="heat-rejection-life-cycle-cost")
 CONTROL=dict(Basic=None,Verify="Basic",Controller="Basic",Guard="Controller",Register="Verify")
+CONTEXT_CONTROL=dict(Basic=None,Paged="Basic")
 ROOT=run.ROOT
 LOCK=threading.Lock()
 DATA_DIR=Path.home()/".cache/plebench/tasks"/DATA/"tasks"
@@ -77,18 +78,18 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def freeze(model,stamp):
+def freeze(model,stamp,context_study=False):
     ensure(valid_model(model),"invalid_model")
     ensure(re.fullmatch(r'[a-z0-9-]{1,30}',stamp),"invalid_label")
     queue=[]
     match=None
-    for arm in CONTROL:
+    for arm in (CONTEXT_CONTROL if context_study else CONTROL):
         for task,slug in TASKS.items():
             label=f"{stamp}-{arm.lower()}-{task.lower()}"
             dst=ROOT/"work"/label
-            hashes=run.plan_snapshot(model,arm,dst)
+            hashes=run.plan_snapshot(model,arm,dst,context_study=context_study)
             cfg=(dst/"submission.yaml").read_text()
-            common=re.sub(r"^  PLE_(POLICY|CONTROLLER|COMPLETION_GUARD|REGISTER): .+\n","",cfg,flags=re.M)
+            common=re.sub(r"^  PLE_(POLICY|CONTROLLER|COMPLETION_GUARD|REGISTER|OUTPUT_PAGES): .+\n","",cfg,flags=re.M)
             signature=[common,{k:v for k,v in hashes.items() if k!="submission.yaml"}]
             if match is None:
                 match=signature
@@ -107,6 +108,7 @@ def freeze(model,stamp):
                            cwd=run.KIT,stdout=subprocess.DEVNULL,check=True)
             meta=dict(label=label,model_api="openai-compatible/"+model,tasks=slug,policy=arm,
                       register=arm=="Register",metrics=True,controller=arm in ("Controller","Guard"),
+                      context_study=context_study,output_pages=arm=="Paged",
                       sha256=hashes,kit_commit=KIT,tasks_revision=DATA,entry_commit=git("rev-parse","HEAD"),
                       limits=dict(trials=1,attempts=1,timeout="kit-default"),export=False,final=False)
             record=ROOT/"experiments"/(label+".json")
@@ -176,6 +178,7 @@ def observations(label):
             if isinstance(obj,dict):
                 last=obj
     names="tools checks cues repairs rejected repair_s repair_steps first_complete_s rechecked confirmed_defects unresolved guard_tools claim retries repair_tokens decisions cuts summaries"
+    names+=" paged recalls omitted_chars recall_chars bypassed"
     out={k:last[k] for k in names.split() if type(last.get(k)) in (int,float)}
     out["tools"]=out.get("tools",0)+out.get("guard_tools",0)
     if last.get("guard_status") in ("unknown","unchecked","stale","ok","incomplete","malformed","missing"):
@@ -326,7 +329,7 @@ def execute(queue,model):
                     env.unlink(missing_ok=True)
                     srv.auth=b""
                 row,conditions,issues=load_outcome(label,task)
-                ref=CONTROL[arm]
+                ref=(CONTEXT_CONTROL if meta.get("context_study") else CONTROL)[arm]
                 if ref:
                     ref_id,original,prev=previous[ref,task]
                     row["control_id"]=ref_id
@@ -348,9 +351,10 @@ def main():
     p.add_argument("model")
     p.add_argument("stamp")
     p.add_argument("--run",action="store_true")
+    p.add_argument("--context-study",action="store_true")
     args=p.parse_args()
     require_lab()
-    queue=freeze(args.model,args.stamp)
+    queue=freeze(args.model,args.stamp,args.context_study)
     send(event="prepared",count=len(queue),controller_bytes=sum((run.SOURCE/k).stat().st_size for k in ("general.py","controller.policy")))
     if args.run:
         execute(queue,args.model)

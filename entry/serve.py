@@ -855,6 +855,14 @@ class Agent:
       from general import General
       self.general = General(session, self.policy, switch=="1", os.environ.get("PLE_METRICS")=="1")
     self.tools = list(TOOLS) + self.policy.tools(tool)
+    self.pages = None
+    if os.environ.get("PLE_OUTPUT_PAGES") == "1":
+      if (self.strict or self.policy.mode != "base" or switch != "0"
+          or self.policy.register or not self.general.metrics):
+        raise ValueError("Output paging is an isolated Basic experiment")
+      from output_pages import OutputPages
+      self.pages = OutputPages()
+      self.tools.append(self.pages.definition(tool))
     self.mcp: dict[str, tuple[MCPServer, dict[str, Any]]] = {}
     self.messages: list[dict[str, Any]] = []
     self.prompt_tokens = 0
@@ -1662,6 +1670,11 @@ class Agent:
     """
     if self.strict:
       return "Direct operations disabled."
+    if name == "read_output" and getattr(self, "pages", None):
+      result = self.pages.read(**args)
+      if self.general:
+        self.general.stats.update(self.pages.counts)
+      return result
     if self.policy.handles(name):
       try:
         return await self.policy.call(name, args, self.bash)
@@ -1690,7 +1703,11 @@ class Agent:
       }.get(name)
       if not handler:
         return f"error: there is no tool named {name}"
-      result = clip(await handler(**args))
+      raw = await handler(**args)
+      preview = self.pages.preview(name, raw) if getattr(self, "pages", None) else None
+      if getattr(self, "pages", None) and self.general:
+        self.general.stats.update(self.pages.counts)
+      result = clip(raw) if preview is None else preview
       if self.source_index and name in ("bash", "read_file"):
         self.source_index.observe(name, result)
       return result

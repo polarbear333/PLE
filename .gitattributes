@@ -1,0 +1,4 @@
+tools/basalt/**/*.py text eol=lf
+tools/basalt/*.py text eol=lf
+tools/rehearsals/*.py text eol=lf
+tools/stage_lab.py text eol=lf
